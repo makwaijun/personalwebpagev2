@@ -1,4 +1,4 @@
-// Draws the skills chart from data/skills.yaml. No libraries needed.
+// Draws the Lifestack chart from data/skills.yaml. No libraries needed.
 (function () {
   var root = document.getElementById('lifestack');
   var data = JSON.parse(document.getElementById('lifestack-data').textContent);
@@ -6,6 +6,7 @@
   var detail = root.querySelector('.ls-detail');
   var range = root.querySelector('.ls-range');
   var play = root.querySelector('.ls-play');
+  var careerToggle = root.querySelector('.ls-career-toggle');
 
   var byId = {}, domains = {}, links = [];
   data.domains.forEach(function (d) { domains[d.id] = d; });
@@ -25,8 +26,12 @@
     s.maybe.forEach(add(true));
   });
 
-  var first = data.skills[0].year;
-  var last = data.skills[data.skills.length - 1].year;
+  var years = data.skills.map(function (s) { return s.year; })
+    .concat(data.career.map(function (c) { return c.to || c.from; }));
+  var now = Math.max.apply(null, years);
+  data.career.forEach(function (c) { c.end = c.to || now; });
+  var first = Math.min.apply(null, years);
+  var last = now;
   var shownYear = last, picked = null, timer = null, view = null;
 
   function svg(tag, attrs, parent) {
@@ -52,10 +57,6 @@
     return seen;
   }
 
-  function countAt(year, domain) {
-    return data.skills.filter(function (s) { return s.year <= year && s.domain === domain; }).length;
-  }
-
   function draw() {
     var width = plot.clientWidth;
     if (!width) return;
@@ -63,61 +64,56 @@
     var left = 24, right = width - 14;
     function x(year) { return left + (year - first) / (last - first) * (right - left); }
 
-    var chart = svg('svg', { role: 'group', 'aria-label': 'Skills gathered from ' + first + ' to ' + last }, plot);
+    var chart = svg('svg', { role: 'group', 'aria-label': 'What led to what, ' + first + ' to ' + last }, plot);
     var font = getComputedStyle(plot).fontFamily;
     var ctx = document.createElement('canvas').getContext('2d');
     ctx.font = 'bold 12px ' + font;
 
-    // Lay out the map first: each lane packs its labels into as few rows as fit.
-    var stackTop = 26, stackBottom = 176, y = stackBottom + 40;
-    var lanes = data.domains.map(function (d) {
-      var rows = [], top = y;
-      data.skills.filter(function (s) { return s.domain === d.id; }).forEach(function (s) {
+    // Give each item the first row where its label does not touch another.
+    function pack(items, top) {
+      var rows = [];
+      items.forEach(function (s) {
         var w = ctx.measureText(s.name).width + 14;
-        s.x = x(s.year);
-        s.flip = s.x + w > width;
-        var from = s.flip ? s.x - w : s.x - 8, to = s.flip ? s.x + 8 : s.x + w;
+        var end = s.x2 || s.x;
+        s.flip = end + w > width;
+        var from = s.flip ? s.x - w : s.x - 8, to = s.flip ? end + 8 : end + w;
         var row = 0;
         while (rows[row] && rows[row].some(function (r) { return from < r[1] && to > r[0]; })) row++;
         (rows[row] = rows[row] || []).push([from, to]);
-        s.y = top + 38 + row * 20;
+        s.y = top + row * 20;
       });
-      y = top + 38 + rows.length * 20 + 2;
+      return top + rows.length * 20;
+    }
+
+    var gridTop = 24, y = gridTop + 4, careerTop = y;
+    if (careerToggle.checked) {
+      data.career.forEach(function (c) {
+        c.x = x(c.from);
+        c.x2 = Math.max(c.x + 8, x(c.end));
+      });
+      y = pack(data.career, y + 38) + 2;
+    }
+    var lanes = data.domains.map(function (d) {
+      var top = y;
+      var skills = data.skills.filter(function (s) { return s.domain === d.id; });
+      skills.forEach(function (s) { s.x = x(s.year); });
+      y = pack(skills, top + 38) + 2;
       return { domain: d, top: top };
     });
     var height = y + 22;
     chart.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     chart.setAttribute('height', height);
 
-    // Shared year grid
+    var bands = svg('g', {}, chart);
+
+    // Year grid
     var step = width < 600 ? 10 : 5;
     for (var yr = Math.ceil(first / step) * step; yr <= last; yr += step) {
-      svg('line', { x1: x(yr), x2: x(yr), y1: stackTop, y2: height - 20, 'class': 'ls-grid' }, chart);
-      [stackBottom + 16, height - 4].forEach(function (ty) {
+      svg('line', { x1: x(yr), x2: x(yr), y1: gridTop, y2: height - 20, 'class': 'ls-grid' }, chart);
+      [14, height - 4].forEach(function (ty) {
         svg('text', { x: x(yr), y: ty, 'text-anchor': 'middle', 'class': 'ls-muted' }, chart).textContent = yr;
       });
     }
-
-    // Stacked count
-    var total = data.skills.length;
-    function sy(n) { return stackBottom - n / total * (stackBottom - stackTop); }
-    svg('text', { x: 0, y: 12, 'class': 'ls-heading' }, chart).textContent = 'Skills gathered so far';
-    for (var n = 0; n <= total; n += 20) {
-      svg('line', { x1: left, x2: right, y1: sy(n), y2: sy(n), 'class': 'ls-grid' }, chart);
-      svg('text', { x: left - 6, y: sy(n) + 4, 'text-anchor': 'end', 'class': 'ls-muted' }, chart).textContent = n;
-    }
-    var clip = svg('rect', { x: 0, y: 0, width: width, height: stackBottom + 1 }, svg('clipPath', { id: 'ls-clip' }, chart));
-    var stack = svg('g', { 'clip-path': 'url(#ls-clip)' }, chart);
-    var years = [];
-    for (yr = first; yr <= last; yr++) years.push(yr);
-    var base = years.map(function () { return 0; });
-    data.domains.slice().reverse().forEach(function (d) {
-      var tops = years.map(function (v, i) { return base[i] + countAt(v, d.id); });
-      var points = years.map(function (v, i) { return x(v) + ',' + sy(tops[i]); })
-        .concat(years.map(function (v, i) { return x(v) + ',' + sy(base[i]); }).reverse());
-      svg('polygon', { points: points.join(' '), fill: d.color, stroke: '#fff', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, stack);
-      base = tops;
-    });
 
     // Lanes, links, then skills on top
     lanes.forEach(function (lane) {
@@ -154,63 +150,78 @@
       }
       for (var k in paint) mark.setAttribute(k, paint[k]);
       svg('text', { x: s.flip ? s.x - 10 : s.x + 10, y: s.y + 4, 'text-anchor': s.flip ? 'end' : 'start' }, g).textContent = s.name;
-      g.addEventListener('mouseenter', function () { if (!picked) trace(s); });
-      g.addEventListener('mouseleave', function () { if (!picked) trace(null); });
-      g.addEventListener('click', function () { pick(picked === s ? null : s); });
-      g.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(picked === s ? null : s); }
-        if (e.key === 'Escape') pick(null);
-      });
+      interactive(g, s);
       return g;
     });
 
-    // Year readout on the stacked chart
-    var cross = svg('line', { y1: stackTop, y2: stackBottom, 'class': 'ls-cross', visibility: 'hidden' }, chart);
-    var tip = html('div', '', plot, 'ls-tip');
-    tip.hidden = true;
-    var hover = svg('rect', { x: 0, y: stackTop, width: width, height: stackBottom - stackTop, fill: 'transparent' }, chart);
-    hover.addEventListener('pointermove', function (e) {
-      var px = e.clientX - plot.getBoundingClientRect().left;
-      var v = Math.round(first + (px - left) / (right - left) * (last - first));
-      v = Math.max(first, Math.min(shownYear, v));
-      cross.setAttribute('x1', x(v));
-      cross.setAttribute('x2', x(v));
-      cross.setAttribute('visibility', 'visible');
-      tip.textContent = '';
-      var sum = 0;
-      var rows = data.domains.map(function (d) { var c = countAt(v, d.id); sum += c; return [c, d]; });
-      html('strong', v + ': ' + sum + (sum === 1 ? ' skill' : ' skills'), tip);
-      rows.forEach(function (r) {
-        if (!r[0]) return;
-        var line = html('div', '', tip);
-        html('i', '', line).style.background = r[1].color;
-        html('strong', String(r[0]), line);
-        line.appendChild(document.createTextNode(' ' + r[1].name));
+    var careerEls = [];
+    if (careerToggle.checked) {
+      svg('line', { x1: 0, x2: width, y1: careerTop, y2: careerTop, 'class': 'ls-grid' }, chart);
+      svg('text', { x: 0, y: careerTop + 18, 'class': 'ls-heading' }, chart).textContent = 'Education & jobs';
+      careerEls = data.career.map(function (c) {
+        var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': c.name + ', ' + period(c) }, map);
+        var w = ctx.measureText(c.name).width + 12;
+        svg('rect', { x: c.flip ? c.x - w : c.x - 4, y: c.y - 10, width: c.x2 - c.x + w + 4, height: 20, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
+        svg('rect', {
+          x: c.x, y: c.y - 4, width: c.x2 - c.x, height: 8, rx: 4,
+          'class': 'ls-span' + (c.kind === 'study' ? ' is-study' : '') + (c.check ? ' is-check' : '')
+        }, g);
+        svg('text', { x: c.flip ? c.x - 6 : c.x2 + 6, y: c.y + 4, 'text-anchor': c.flip ? 'end' : 'start' }, g).textContent = c.name;
+        interactive(g, c);
+        return g;
       });
-      tip.hidden = false;
-      var tx = x(v) + 12;
-      if (tx + tip.offsetWidth > width) tx = Math.max(0, x(v) - 12 - tip.offsetWidth);
-      tip.style.left = tx + 'px';
-      tip.style.top = stackTop + 'px';
-    });
-    hover.addEventListener('pointerleave', function () {
-      tip.hidden = true;
-      cross.setAttribute('visibility', 'hidden');
-    });
+    }
 
-    view = { map: map, nodes: nodeEls, links: linkEls, clip: clip, x: x, width: width };
+    view = { map: map, nodes: nodeEls, links: linkEls, career: careerEls, bands: bands, x: x, top: careerTop, height: height };
     showYear(shownYear);
     trace(picked);
   }
 
-  function trace(skill) {
+  function period(c) {
+    if (!c.to) return c.from + ' to now';
+    return c.from === c.to ? String(c.from) : c.from + ' to ' + c.to;
+  }
+
+  function interactive(el, item) {
+    function toggle() { pick(picked === item ? null : item); }
+    el.addEventListener('mouseenter', function () { if (!picked) trace(item); });
+    el.addEventListener('mouseleave', function () { if (!picked) trace(null); });
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      if (e.key === 'Escape') pick(null);
+    });
+  }
+
+  function startedDuring(c) {
+    return data.skills.filter(function (s) { return s.year >= c.from && s.year <= c.end; });
+  }
+
+  // Highlight a skill's whole chain, or everything begun during a job or degree.
+  function trace(item) {
+    var skill = item && item.kind ? null : item;
+    var career = item && item.kind ? item : null;
     var on = new Set(), back = new Set(), forward = new Set();
     if (skill) {
       back = reach(skill, 'sources');
       forward = reach(skill, 'targets');
       on = new Set([skill].concat(Array.from(back), Array.from(forward)));
     }
-    view.map.classList.toggle('is-tracing', !!skill);
+    view.bands.textContent = '';
+    if (career) {
+      on = new Set(startedDuring(career));
+      var pad = 10;
+      svg('rect', {
+        x: career.x - pad, y: view.top, width: career.x2 - career.x + pad * 2, height: view.height - 20 - view.top, 'class': 'ls-band'
+      }, view.bands);
+    }
+    view.career.forEach(function (el, i) {
+      var chosen = data.career[i] === career;
+      el.classList.toggle('is-on', chosen);
+      el.classList.toggle('is-picked', chosen);
+      el.setAttribute('aria-pressed', data.career[i] === picked);
+    });
+    view.map.classList.toggle('is-tracing', !!item);
     view.nodes.forEach(function (el, i) {
       el.classList.toggle('is-on', on.has(data.skills[i]));
       el.classList.toggle('is-picked', data.skills[i] === skill);
@@ -239,16 +250,18 @@
 
   function pick(skill) {
     picked = skill;
-    if (skill && skill.year > shownYear) showYear(last);
+    if (skill && (skill.year || skill.from) > shownYear) showYear(last);
     trace(skill);
     detail.textContent = '';
+    detail.classList.toggle('is-open', !!skill);
     if (!skill) {
       // A crossroads has many skills both behind it and ahead of it.
       var hubs = data.skills.map(function (s) { return [reach(s, 'sources').size * reach(s, 'targets').size, s]; })
         .sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3);
       list('Where the most paths cross:', hubs.map(function (h) { return h[1]; }));
       var note = '◆ marks a milestone.';
-      if (data.skills.some(function (s) { return s.check; })) note += ' Hollow marks have a year still to be confirmed.';
+      if (careerToggle.checked) note = 'Choose a job or degree to see what began during it. ' + note;
+      if (data.skills.some(function (s) { return s.check; })) note += ' Hollow marks have dates still to be confirmed.';
       if (links.some(function (l) { return l.draft; })) note += ' Dashed lines are draft links, still to be confirmed.';
       html('p', note, detail, 'ls-note');
       return;
@@ -256,7 +269,11 @@
     html('button', 'Clear', detail, 'ls-clear').addEventListener('click', function () { pick(null); });
     var title = html('p', '', detail);
     html('strong', skill.name, title);
-    title.appendChild(document.createTextNode(', ' + skill.year + (skill.check ? ' (year to be confirmed)' : '')));
+    title.appendChild(document.createTextNode(', ' + (skill.kind ? period(skill) : skill.year) + (skill.check ? ' (dates to be confirmed)' : '')));
+    if (skill.kind) {
+      list('Began during this time:', startedDuring(skill));
+      return;
+    }
     list('Led on from:', skill.sources, function (s) { return isDraft(s, skill); });
     list('Led to:', skill.targets, function (s) { return isDraft(skill, s); });
     if (skill.posts.length) {
@@ -272,8 +289,8 @@
     shownYear = year;
     range.value = year;
     root.querySelector('.ls-year').textContent = year;
-    view.clip.setAttribute('width', year === last ? view.width : view.x(year));
     view.nodes.forEach(function (el, i) { el.classList.toggle('ls-later', data.skills[i].year > year); });
+    view.career.forEach(function (el, i) { el.classList.toggle('ls-later', data.career[i].from > year); });
     view.links.forEach(function (el, i) { el.classList.toggle('ls-later', links[i].target.year > year); });
   }
 
@@ -297,19 +314,14 @@
   range.max = last;
   range.addEventListener('input', function () {
     stop();
-    if (picked && picked.year > +range.value) pick(null);
+    if (picked && (picked.year || picked.from) > +range.value) pick(null);
     showYear(+range.value);
   });
 
-  var body = document.querySelector('.ls-table tbody');
-  data.skills.forEach(function (s) {
-    var tr = html('tr', '', body);
-    html('td', s.year + (s.check ? ' (to confirm)' : ''), tr);
-    html('td', s.name, tr);
-    html('td', domains[s.domain].name, tr);
-    html('td', links.filter(function (l) { return l.target === s; }).map(function (l) {
-      return l.source.name + (l.draft ? ' (draft)' : '');
-    }).join(', '), tr);
+  careerToggle.addEventListener('change', function () {
+    picked = null;
+    draw();
+    pick(null);
   });
 
   root.querySelector('.ls-controls').hidden = false;

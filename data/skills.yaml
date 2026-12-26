@@ -1,6 +1,8 @@
-# Skills chart on the Projects page. Edit this file to change the chart.
+# The Lifestack chart at /lifestack/. Edit this file to change the chart.
 #
 # domains: the coloured lanes, in display order.
+# career:  education and jobs, shown when "Show education & jobs" is on.
+#          kind is "study" or "work"; leave out "to" if it is still going.
 # skills:
 #   id, name   id is used to link skills together
 #   domain     one of the domain ids
@@ -8,20 +10,32 @@
 #   type       "milestone" draws a diamond; leave out for a circle
 #   from       skills that led to this one (confirmed links, solid lines)
 #   maybe      links that are only a draft; move them to "from" once confirmed
-#   check      true if the year is a guess; delete the line once confirmed
 #   posts      file names in content/blog, without ".md"
+# check: true  on a career entry or skill means its dates are a guess;
+#              delete it once confirmed
 #
-# Entries up to 2020 come from the original lifestack.json. Later ones come
-# from the About page and blog posts.
+# Sources: the original lifestack.json, the About page and blog posts.
 
 domains:
   - { id: science,  name: "Science & engineering", color: "#257de0" }
-  - { id: creative, name: "Music & making",        color: "#f47230" }
+  - { id: creative, name: Creative,                color: "#f47230" }
   - { id: systems,  name: "Systems & society",     color: "#00b894" }
   - { id: digital,  name: "Digital",               color: "#f2a600" }
   - { id: body,     name: "Sport & outdoors",      color: "#ee7fac" }
   - { id: lead,     name: "Leadership & service",  color: "#008a17" }
   - { id: business, name: "Business",              color: "#6a4ce2" }
+
+career:
+  - { name: National service, kind: work, from: 2010, to: 2012 }
+  - { name: Engineering degree, kind: study, from: 2012, to: 2016, check: true }
+  - { name: "P&G", kind: work, from: 2015, to: 2015 }
+  - { name: "Sustainability masters, Cambridge", kind: study, from: 2016, to: 2017, check: true }
+  - { name: Siemens, kind: work, from: 2017, to: 2017 }
+  - { name: Singapore Government, kind: work, from: 2017, to: 2020, check: true }
+  - { name: Water technology startup, kind: work, from: 2020, to: 2021, check: true }
+  - { name: "Clean fuel startup, Chief of Staff", kind: work, from: 2021, to: 2025, check: true }
+  - { name: Materials science studies, kind: study, from: 2024, check: true }
+  - { name: "General Manager, China", kind: work, from: 2026 }
 
 skills:
   # Science & engineering
@@ -32,7 +46,7 @@ skills:
   - { id: hydrogen, name: Hydrogen & clean fuels, domain: science, year: 2022, check: true, maybe: [chemeng, sustainability], posts: [Post81, Post95] }
   - { id: materials, name: Materials science, domain: science, year: 2024, check: true, maybe: [chemeng, hydrogen], posts: [Post126, Post133] }
 
-  # Music & making
+  # Creative
   - { id: piano, name: Piano, domain: creative, year: 1997, posts: [Post49] }
   - { id: sax, name: Saxophone, domain: creative, year: 2006 }
   - { id: jazz8, name: Jazz saxophone Grade 8, domain: creative, year: 2009, type: milestone, maybe: [sax] }
@@ -42,6 +56,7 @@ skills:
   - { id: video, name: Video editing, domain: creative, year: 2012 }
   - { id: youtube, name: YouTube channel, domain: creative, year: 2012, type: milestone, from: [audio, video] }
   - { id: cooking, name: Cooking & risotto, domain: creative, year: 2013, maybe: [chemeng], posts: [Post70] }
+  - { id: writingwell, name: Writing well, domain: creative, year: 2019 }
   - { id: essays, name: Essay writing, domain: creative, year: 2020, maybe: [writingwell], posts: [post1, Post100] }
   - { id: poetry, name: Poetry, domain: creative, year: 2024, check: true, maybe: [essays] }
 
@@ -58,7 +73,7 @@ skills:
   - { id: scenario, name: Scenario planning, domain: systems, year: 2020, maybe: [forecasting, geopolitics] }
 
   # Digital
-  - { id: vba, name: Excel VBA, domain: digital, year: 2015, from: [pg] }
+  - { id: vba, name: Excel VBA, domain: digital, year: 2015 }
   - { id: r, name: R, domain: digital, year: 2019, from: [econcomplex], posts: [post7] }
   - { id: web, name: "HTML, CSS & JavaScript", domain: digital, year: 2020, maybe: [r], posts: [post8] }
   - { id: hugo, name: This website, domain: digital, year: 2020, type: milestone, maybe: [web, essays], posts: [post1, post7] }
@@ -74,21 +89,21 @@ skills:
   - { id: surfing, name: Surfing, domain: body, year: 2024, check: true, posts: [Post123] }
 
   # Leadership & service
-  - { id: miltraining, name: Military training, domain: lead, year: 2012 }
+  - { id: miltraining, name: Military training, domain: lead, year: 2010, posts: [post26] }
   - { id: logistics, name: Logistics, domain: lead, year: 2012 }
   - { id: pm, name: Project management, domain: lead, year: 2012 }
-  - { id: officer, name: Commissioned officer, domain: lead, year: 2012, type: milestone, maybe: [miltraining] }
+  - { id: officer, name: Commissioned officer, domain: lead, year: 2011, type: milestone, maybe: [miltraining], posts: [post26] }
   - { id: leadership, name: Leadership, domain: lead, year: 2012, from: [officer], posts: [Post93] }
-  - { id: cos, name: Chief of Staff, domain: lead, year: 2022, check: true, maybe: [orgstrategy, logistics], posts: [Post106] }
+  - { id: staffwork, name: Staff work, domain: lead, year: 2021, check: true, maybe: [orgstrategy, logistics], posts: [Post106] }
   - { id: captain, name: Command as a Captain, domain: lead, year: 2024, type: milestone, maybe: [leadership, logistics], posts: [Post121, Post138] }
-  - { id: gm, name: General manager in China, domain: lead, year: 2026, type: milestone, maybe: [cos, captain, bizdev, finance], posts: [Post141, Post142] }
+  - { id: gm, name: General management, domain: lead, year: 2025, maybe: [staffwork, captain, bizdev, finance], posts: [Post133, Post141] }
 
   # Business
-  - { id: pg, name: "P&G and consumer goods", domain: business, year: 2015 }
-  - { id: demand, name: Demand planning, domain: business, year: 2015, from: [pg] }
-  - { id: writingwell, name: Writing well, domain: business, year: 2019 }
+  - { id: demand, name: Demand planning, domain: business, year: 2015 }
   - { id: orgstrategy, name: Organisational strategy, domain: business, year: 2019 }
   - { id: forecasting, name: Forecasting, domain: business, year: 2019, maybe: [demand] }
   - { id: vinearth, name: "Vinearth, wine import", domain: business, year: 2020, type: milestone, posts: [Post55, Post97] }
   - { id: finance, name: Finance & investor relations, domain: business, year: 2022, check: true, posts: [Post113, Post128] }
-  - { id: bizdev, name: Business development & sales, domain: business, year: 2023, check: true, maybe: [vinearth], posts: [Post113] }
+  - { id: bizdev, name: Business development, domain: business, year: 2023, check: true, maybe: [vinearth, orgstrategy], posts: [Post98, Post113] }
+  - { id: sales, name: Sales, domain: business, year: 2023, check: true, maybe: [vinearth], posts: [Post113] }
+  - { id: marketing, name: Marketing, domain: business, year: 2023, check: true, maybe: [vinearth], posts: [Post113] }
