@@ -58,8 +58,7 @@ turning_points:
     why: It greatly expanded my interest in systems thinking.
     skills: [sustainability, complexity]
   - name: EDB strategic planning
-    year: 2017
-    check: true
+    year: 2018
     why: I worked on geopolitics and economic development.
     skills: [strategy, geopolitics, econdev, econcomplex]
     skills_draft: true
@@ -75,16 +74,18 @@ turning_points:
 
 career:
   - { name: National service, kind: work, from: 2010, to: 2012 }
-  - { name: Engineering degree, kind: study, from: 2012, to: 2016, check: true }
-  - { name: "P&G", kind: work, from: 2015, to: 2015 }
-  - { name: "Sustainability masters, Cambridge", kind: study, from: 2016, to: 2017, check: true }
-  - { name: Siemens, kind: work, from: 2017, to: 2017 }
-  - { name: "EDB, Singapore Government", kind: work, from: 2017, to: 2020, check: true }
-  - { name: Hydroleap, kind: work, from: 2020, to: 2021, check: true }
-  - { name: Sydrogen, note: Clean fuel startup., kind: work, from: 2021, to: 2025, check: true }
+  - { name: Engineering degree, note: "Chemical engineering, UCL.", kind: study, from: 2012, to: 2015, check: true }
+  - { name: Siemens internship, kind: work, from: 2013, to: 2013 }
+  - { name: "P&G internship", kind: work, from: 2015, to: 2015 }
+  - { name: "Sustainability masters, Cambridge", kind: study, from: 2015, to: 2016 }
+  - { name: Siemens graduate programme, kind: work, from: 2017, to: 2017 }
+  - { name: "EDB, Singapore Government", kind: work, from: 2017, to: 2020 }
+  - { name: Hydroleap, note: Head of Strategy and Finance at a water technology startup., kind: work, from: 2020, to: 2022 }
+  - { name: Sydrogen, note: Clean fuel startup., kind: work, from: 2022, to: 2025, check: true }
   - { name: Chief of Staff, note: At Sydrogen., kind: work, from: 2022, to: 2022 }
+  - { name: Strategic Marketing Manager, note: At Sydrogen., kind: work, from: 2022, to: 2023, check: true }
   - { name: Head of BD, note: Head of business development at Sydrogen., kind: work, from: 2025, to: 2025 }
-  - { name: Materials science studies, kind: study, from: 2024, check: true }
+  - { name: Materials science studies, note: "Part-time masters, NUS.", kind: study, from: 2024, check: true }
   - { name: "General Manager, China", kind: work, from: 2026 }
 
 skills:
@@ -93,7 +94,7 @@ skills:
   - { id: chemistry, name: Chemistry, domain: science, year: 2010, level: ok }
   - { id: physics, name: Physics, domain: science, year: 2010, level: ok }
   - { id: chemeng, name: Chemical engineering, domain: science, year: 2012, level: ok, from: [maths, chemistry, physics], posts: [Post81] }
-  - { id: hydrogen, name: Hydrogen, domain: science, year: 2022, level: good, check: true, maybe: [chemeng, sustainability], posts: [Post81, Post95] }
+  - { id: hydrogen, name: Hydrogen, domain: science, year: 2022, level: good, maybe: [chemeng, sustainability], posts: [Post81, Post95] }
   - { id: materials, name: Materials science, domain: science, year: 2024, level: ok, check: true, maybe: [chemeng, hydrogen], posts: [Post126, Post133] }
 
   # Creative
@@ -144,19 +145,19 @@ skills:
   - { id: pm, name: Project management, domain: lead, year: 2012, level: good }
   - { id: officer, name: Commissioned officer, domain: lead, year: 2011, type: milestone, maybe: [miltraining], posts: [post26] }
   - { id: leadership, name: Leadership, domain: lead, year: 2012, level: good, from: [officer], posts: [Post93] }
-  - { id: staffwork, name: Staff work, domain: lead, year: 2022, level: good, check: true, from: [psychoanalysis], maybe: [strategy, logistics], posts: [Post106] }
+  - { id: staffwork, name: Staff work, domain: lead, year: 2022, level: good, from: [psychoanalysis], maybe: [strategy, logistics], posts: [Post106] }
   - { id: captain, name: Command as Captain, domain: lead, year: 2024, type: milestone, maybe: [leadership, logistics], posts: [Post121, Post138] }
   - { id: gm, name: General management, domain: lead, year: 2025, level: ok, maybe: [staffwork, captain, bizdev, finance], posts: [Post133, Post141] }
 
   # Business
   - { id: demand, name: Demand planning, domain: business, year: 2015, level: ok }
-  - { id: strategy, name: Strategic planning, domain: business, year: 2019, level: good }
+  - { id: strategy, name: Strategic planning, domain: business, year: 2018, level: good }
   - { id: forecasting, name: Forecasting, domain: business, year: 2019, level: ok, maybe: [demand] }
   - { id: vinearth, name: Vinearth wine import, domain: business, year: 2020, type: milestone, posts: [Post55, Post97] }
-  - { id: finance, name: Finance & investors, domain: business, year: 2021, level: ok, check: true, posts: [Post113, Post128] }
-  - { id: bizdev, name: Business development, domain: business, year: 2023, level: good, check: true, maybe: [vinearth, strategy], posts: [Post98, Post113] }
+  - { id: finance, name: Finance & investors, domain: business, year: 2020, level: ok, posts: [Post113, Post128] }
+  - { id: bizdev, name: Business development, domain: business, year: 2022, level: good, check: true, maybe: [vinearth, strategy], posts: [Post98, Post113] }
   - { id: sales, name: Sales, domain: business, year: 2023, level: ok, check: true, maybe: [vinearth], posts: [Post113] }
-  - { id: marketing, name: Marketing, domain: business, year: 2023, level: ok, check: true, maybe: [vinearth], posts: [Post113] }
+  - { id: marketing, name: Marketing, domain: business, year: 2022, level: ok, maybe: [vinearth], posts: [Post113] }
 
   # Languages
   - { id: japanese, name: Japanese, note: Studied towards JLPT N5., domain: languages, year: 2015, level: interested }

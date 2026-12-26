@@ -315,7 +315,7 @@
       var hubs = data.skills.map(function (s) { return [reach(s, 'sources').size * reach(s, 'targets').size, s]; })
         .sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3);
       list('Where the most paths cross:', hubs.map(function (h) { return h[1]; }));
-      var note = careerToggle.checked ? 'Choose a job or degree to see what began during it.' : 'Choose any mark to trace its path.';
+      var note = careerToggle.checked ? 'Choose a job or degree to see what began in those years.' : 'Choose any mark to trace its path.';
       html('p', note, detail, 'ls-note');
       return;
     }
@@ -332,7 +332,7 @@
       list('What it opened up' + (skill.draft ? ' (draft)' : '') + ':', skill.serves);
       return;
     } else if (skill.kind) {
-      list('Began during this time:', startedDuring(skill));
+      list('Began in these years:', startedDuring(skill));
       return;
     }
     if (!skill.kind) {
