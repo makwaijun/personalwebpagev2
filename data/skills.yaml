@@ -19,7 +19,7 @@
 #   from       skills that led to this one (confirmed links, solid lines)
 #   maybe      links that are only a draft; move them to "from" once confirmed
 #   posts      file names in content/blog, without ".md"
-#   level      good, ok or interested (shown as "Undeveloped interest");
+#   level      good, ok or interested (Developed, Developing, Undeveloped);
 #              milestones have none
 #   planned    true for something not started yet
 # note:       optional short line shown when a skill or career entry is chosen.

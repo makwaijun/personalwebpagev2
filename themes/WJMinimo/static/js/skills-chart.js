@@ -60,7 +60,7 @@
     return seen;
   }
 
-  var levels = { good: 'Good at', ok: 'OK at', interested: 'Undeveloped interest' };
+  var levels = { good: 'Developed', ok: 'Developing', interested: 'Undeveloped' };
 
   // Full, half and empty circles for the three levels.
   function drawMark(parent, x, y, kind, colour) {
@@ -424,9 +424,9 @@
   legendItem('good', levels.good);
   legendItem('ok', levels.ok);
   legendItem('interested', levels.interested);
+  if (has(function (s) { return s.planned; })) legendItem('planned', 'Planned');
   legendItem('milestone', 'Milestone');
   if (data.stepChanges.length) legendItem('step', 'Step change');
-  if (has(function (s) { return s.planned; })) legendItem('planned', 'Planned');
   var drafts = [];
   if (data.levelsDraft) drafts.push('Ratings are drafts.');
   if (links.some(function (l) { return l.draft; })) drafts.push('Dashed lines are draft links.');
