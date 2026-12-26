@@ -39,6 +39,11 @@
 }
 .ls-directions button:hover, .ls-directions button[aria-pressed="true"] { color: #fff; background: var(--wj-accent); }
 
+.ls-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 13px; }
+.ls-legend[hidden] { display: none; }
+.ls-legend li { display: flex; align-items: center; gap: 6px; }
+.ls-legend .ls-draft { color: var(--wj-text-muted); }
+
 .ls-plot { position: relative; }
 .ls-plot svg { display: block; width: 100%; overflow: visible; }
 .ls-plot text { font-family: inherit; font-size: 12px; fill: var(--wj-text); }
@@ -48,8 +53,6 @@
 .ls-band { fill: var(--wj-accent-light); }
 .ls-span { fill: var(--wj-navy); }
 .ls-span.is-study { fill: var(--wj-accent); }
-.ls-span.is-check { fill: var(--wj-white); stroke: var(--wj-navy); stroke-width: 1.5; }
-.ls-span.is-check.is-study { stroke: var(--wj-accent); }
 
 .ls-link { fill: none; stroke: #8493a3; stroke-width: 1.25; opacity: .45; }
 .ls-link.is-draft { stroke-dasharray: 4 4; }

@@ -14,10 +14,16 @@
 #   from       skills that led to this one (confirmed links, solid lines)
 #   maybe      links that are only a draft; move them to "from" once confirmed
 #   posts      file names in content/blog, without ".md"
+#   level      good, ok or interested (keen, but not good at it yet);
+#              milestones have none
+#   planned    true for something not started yet
+# levels_draft: true  shows the levels as drafts; delete the line once confirmed
 # check: true  on a career entry or skill means its dates are a guess;
 #              delete it once confirmed
 #
 # Sources: the original lifestack.json, the About page and blog posts.
+
+levels_draft: true
 
 domains:
   - { id: science,  name: "Science & engineering", color: "#257de0" }
@@ -27,6 +33,7 @@ domains:
   - { id: body,     name: "Sport & outdoors",      color: "#ee7fac" }
   - { id: lead,     name: "Leadership & service",  color: "#008a17" }
   - { id: business, name: "Business",              color: "#6a4ce2" }
+  - { id: languages, name: Languages,              color: "#ec4647" }
 
 directions:
   - name: Climate change mitigation
@@ -54,71 +61,75 @@ career:
 
 skills:
   # Science & engineering
-  - { id: maths, name: Maths, domain: science, year: 2010 }
-  - { id: chemistry, name: Chemistry, domain: science, year: 2010 }
-  - { id: physics, name: Physics, domain: science, year: 2010 }
-  - { id: chemeng, name: Chemical engineering, domain: science, year: 2012, from: [maths, chemistry, physics], posts: [Post81] }
-  - { id: hydrogen, name: Hydrogen & clean fuels, domain: science, year: 2022, check: true, maybe: [chemeng, sustainability], posts: [Post81, Post95] }
-  - { id: materials, name: Materials science, domain: science, year: 2024, check: true, maybe: [chemeng, hydrogen], posts: [Post126, Post133] }
+  - { id: maths, name: Maths, domain: science, year: 2010, level: ok }
+  - { id: chemistry, name: Chemistry, domain: science, year: 2010, level: ok }
+  - { id: physics, name: Physics, domain: science, year: 2010, level: ok }
+  - { id: chemeng, name: Chemical engineering, domain: science, year: 2012, level: ok, from: [maths, chemistry, physics], posts: [Post81] }
+  - { id: hydrogen, name: Hydrogen & clean fuels, domain: science, year: 2022, level: good, check: true, maybe: [chemeng, sustainability], posts: [Post81, Post95] }
+  - { id: materials, name: Materials science, domain: science, year: 2024, level: ok, check: true, maybe: [chemeng, hydrogen], posts: [Post126, Post133] }
 
   # Creative
-  - { id: piano, name: Piano, domain: creative, year: 1997, posts: [Post49] }
-  - { id: sax, name: Saxophone, domain: creative, year: 2006 }
+  - { id: piano, name: Piano, domain: creative, year: 1997, level: good, posts: [Post49] }
+  - { id: sax, name: Saxophone, domain: creative, year: 2006, level: good }
   - { id: jazz8, name: Jazz saxophone Grade 8, domain: creative, year: 2009, type: milestone, maybe: [sax] }
-  - { id: improv, name: Improvisation, domain: creative, year: 2010, from: [sax] }
+  - { id: improv, name: Improvisation, domain: creative, year: 2010, level: ok, from: [sax] }
   - { id: compose, name: Original compositions, domain: creative, year: 2011, type: milestone, from: [piano, improv] }
-  - { id: audio, name: Audio recording, domain: creative, year: 2012 }
-  - { id: video, name: Video editing, domain: creative, year: 2012 }
+  - { id: audio, name: Audio recording, domain: creative, year: 2012, level: ok }
+  - { id: video, name: Video editing, domain: creative, year: 2012, level: ok }
   - { id: youtube, name: YouTube channel, domain: creative, year: 2012, type: milestone, from: [audio, video] }
-  - { id: cooking, name: Cooking & risotto, domain: creative, year: 2013, maybe: [chemeng], posts: [Post70] }
-  - { id: writingwell, name: Writing well, domain: creative, year: 2019 }
-  - { id: essays, name: Essay writing, domain: creative, year: 2020, maybe: [writingwell], posts: [post1, Post100] }
-  - { id: poetry, name: Poetry, domain: creative, year: 2024, check: true, maybe: [essays] }
+  - { id: cooking, name: Cooking & risotto, domain: creative, year: 2013, level: good, maybe: [chemeng], posts: [Post70] }
+  - { id: blogging, name: Blogging on this website, domain: creative, year: 2020, level: good, posts: [post1, Post100] }
+  - { id: poetry, name: Poetry, domain: creative, year: 2024, level: ok, check: true, maybe: [blogging] }
 
   # Systems & society
-  - { id: history, name: History, domain: systems, year: 2010 }
-  - { id: greenbiz, name: Green Business Society, domain: systems, year: 2013 }
-  - { id: sustainability, name: Sustainability, domain: systems, year: 2016, maybe: [greenbiz, chemeng], posts: [Post29, Post81] }
-  - { id: complexity, name: Complexity theory, domain: systems, year: 2016, from: [sustainability], posts: [post7, Post102] }
-  - { id: politics, name: Politics, domain: systems, year: 2016, from: [complexity] }
-  - { id: philosophy, name: Philosophy, domain: systems, year: 2016, posts: [Post101] }
-  - { id: geopolitics, name: Geopolitics, domain: systems, year: 2019, from: [politics], posts: [Post91] }
-  - { id: econcomplex, name: Economic complexity, domain: systems, year: 2019, from: [complexity], posts: [post7] }
-  - { id: econdev, name: Economic development, domain: systems, year: 2019, maybe: [econcomplex], posts: [post64] }
-  - { id: scenario, name: Scenario planning, domain: systems, year: 2020, maybe: [forecasting, geopolitics] }
+  - { id: history, name: History, domain: systems, year: 2010, level: ok }
+  - { id: greenbiz, name: Green Business Society, domain: systems, year: 2013, type: milestone }
+  - { id: sustainability, name: Sustainability, domain: systems, year: 2016, level: good, maybe: [greenbiz, chemeng], posts: [Post29, Post81] }
+  - { id: complexity, name: Complexity theory, domain: systems, year: 2016, level: good, from: [sustainability], posts: [post7, Post102] }
+  - { id: politics, name: Politics, domain: systems, year: 2016, level: ok, from: [complexity] }
+  - { id: philosophy, name: Philosophy, domain: systems, year: 2016, level: ok, posts: [Post101] }
+  - { id: geopolitics, name: Geopolitics, domain: systems, year: 2019, level: good, from: [politics], posts: [Post91] }
+  - { id: econcomplex, name: Economic complexity, domain: systems, year: 2019, level: ok, from: [complexity], posts: [post7] }
+  - { id: econdev, name: Economic development, domain: systems, year: 2019, level: good, maybe: [econcomplex], posts: [post64] }
+  - { id: scenario, name: Scenario planning, domain: systems, year: 2020, level: ok, maybe: [forecasting, geopolitics] }
 
   # Digital
-  - { id: vba, name: Excel VBA, domain: digital, year: 2015 }
-  - { id: r, name: R, domain: digital, year: 2019, from: [econcomplex], posts: [post7] }
-  - { id: web, name: "HTML, CSS & JavaScript", domain: digital, year: 2020, maybe: [r], posts: [post8] }
-  - { id: hugo, name: This website, domain: digital, year: 2020, type: milestone, maybe: [web, essays], posts: [post1, post7] }
-  - { id: ai, name: AI assistants, domain: digital, year: 2024, maybe: [hugo], posts: [Post116] }
-  - { id: secondbrain, name: Second brain in Obsidian, domain: digital, year: 2024, maybe: [complexity, essays], posts: [Post117, Post126] }
+  - { id: vba, name: Excel VBA, domain: digital, year: 2015, level: ok }
+  - { id: r, name: R, domain: digital, year: 2019, level: ok, from: [econcomplex], posts: [post7] }
+  - { id: web, name: "HTML, CSS & JavaScript", domain: digital, year: 2020, level: ok, maybe: [r], posts: [post8] }
+  - { id: hugo, name: This website, domain: digital, year: 2020, type: milestone, maybe: [web, blogging], posts: [post1, post7] }
+  - { id: ai, name: AI assistants, domain: digital, year: 2024, level: ok, maybe: [hugo], posts: [Post116] }
+  - { id: secondbrain, name: Second brain in Obsidian, domain: digital, year: 2024, level: ok, maybe: [complexity, blogging], posts: [Post117, Post126] }
 
   # Sport & outdoors
-  - { id: floorball, name: Floorball, domain: body, year: 2010 }
-  - { id: running, name: Running, domain: body, year: 2011 }
+  - { id: floorball, name: Floorball, domain: body, year: 2010, level: ok }
+  - { id: running, name: Running, domain: body, year: 2011, level: ok }
   - { id: half, name: Half marathon, domain: body, year: 2012, type: milestone, from: [running] }
-  - { id: gym, name: Gym, domain: body, year: 2012, from: [miltraining] }
+  - { id: gym, name: Gym, domain: body, year: 2012, level: ok, from: [miltraining] }
   - { id: full, name: Full marathon, domain: body, year: 2017, type: milestone, from: [half] }
-  - { id: surfing, name: Surfing, domain: body, year: 2024, check: true, posts: [Post123] }
+  - { id: surfing, name: Surfing, domain: body, year: 2024, level: interested, check: true, posts: [Post123] }
 
   # Leadership & service
-  - { id: miltraining, name: Military training, domain: lead, year: 2010, posts: [post26] }
-  - { id: logistics, name: Logistics, domain: lead, year: 2012 }
-  - { id: pm, name: Project management, domain: lead, year: 2012 }
+  - { id: miltraining, name: Military training, domain: lead, year: 2010, level: good, posts: [post26] }
+  - { id: logistics, name: Logistics, domain: lead, year: 2012, level: good }
+  - { id: pm, name: Project management, domain: lead, year: 2012, level: good }
   - { id: officer, name: Commissioned officer, domain: lead, year: 2011, type: milestone, maybe: [miltraining], posts: [post26] }
-  - { id: leadership, name: Leadership, domain: lead, year: 2012, from: [officer], posts: [Post93] }
-  - { id: staffwork, name: Staff work, domain: lead, year: 2021, check: true, maybe: [strategy, logistics], posts: [Post106] }
+  - { id: leadership, name: Leadership, domain: lead, year: 2012, level: good, from: [officer], posts: [Post93] }
+  - { id: staffwork, name: Staff work, domain: lead, year: 2021, level: good, check: true, maybe: [strategy, logistics], posts: [Post106] }
   - { id: captain, name: Command as a Captain, domain: lead, year: 2024, type: milestone, maybe: [leadership, logistics], posts: [Post121, Post138] }
-  - { id: gm, name: General management, domain: lead, year: 2025, maybe: [staffwork, captain, bizdev, finance], posts: [Post133, Post141] }
+  - { id: gm, name: General management, domain: lead, year: 2025, level: ok, maybe: [staffwork, captain, bizdev, finance], posts: [Post133, Post141] }
 
   # Business
-  - { id: demand, name: Demand planning, domain: business, year: 2015 }
-  - { id: strategy, name: Strategic planning, domain: business, year: 2019 }
-  - { id: forecasting, name: Forecasting, domain: business, year: 2019, maybe: [demand] }
+  - { id: demand, name: Demand planning, domain: business, year: 2015, level: ok }
+  - { id: strategy, name: Strategic planning, domain: business, year: 2019, level: good }
+  - { id: forecasting, name: Forecasting, domain: business, year: 2019, level: ok, maybe: [demand] }
   - { id: vinearth, name: "Vinearth, wine import", domain: business, year: 2020, type: milestone, posts: [Post55, Post97] }
-  - { id: finance, name: Finance & investor relations, domain: business, year: 2021, check: true, posts: [Post113, Post128] }
-  - { id: bizdev, name: Business development, domain: business, year: 2023, check: true, maybe: [vinearth, strategy], posts: [Post98, Post113] }
-  - { id: sales, name: Sales, domain: business, year: 2023, check: true, maybe: [vinearth], posts: [Post113] }
-  - { id: marketing, name: Marketing, domain: business, year: 2023, check: true, maybe: [vinearth], posts: [Post113] }
+  - { id: finance, name: Finance & investor relations, domain: business, year: 2021, level: ok, check: true, posts: [Post113, Post128] }
+  - { id: bizdev, name: Business development, domain: business, year: 2023, level: good, check: true, maybe: [vinearth, strategy], posts: [Post98, Post113] }
+  - { id: sales, name: Sales, domain: business, year: 2023, level: ok, check: true, maybe: [vinearth], posts: [Post113] }
+  - { id: marketing, name: Marketing, domain: business, year: 2023, level: ok, check: true, maybe: [vinearth], posts: [Post113] }
+
+  # Languages
+  - { id: japanese, name: "Japanese, towards JLPT N5", domain: languages, year: 2015, level: interested }
+  - { id: chinese, name: Chinese, domain: languages, year: 2026, level: ok }
+  - { id: korean, name: Korean, domain: languages, year: 2027, level: interested, planned: true }

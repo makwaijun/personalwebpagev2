@@ -26,13 +26,14 @@
     s.maybe.forEach(add(true));
   });
 
-  var years = data.skills.map(function (s) { return s.year; })
+  var years = data.skills.filter(function (s) { return !s.planned; }).map(function (s) { return s.year; })
     .concat(data.career.map(function (c) { return c.to || c.from; }));
   var now = Math.max.apply(null, years);
   data.directions.forEach(function (d) { d.serves = d.skills.map(function (id) { return byId[id]; }).filter(Boolean); });
   data.career.forEach(function (c) { c.end = c.to || now; });
   var first = Math.min.apply(null, years);
   var last = now;
+  var axisEnd = Math.max.apply(null, data.skills.map(function (s) { return s.year; }).concat(now));
   var shownYear = last, picked = null, timer = null, view = null, directionEls = [];
 
   function svg(tag, attrs, parent) {
@@ -58,12 +59,31 @@
     return seen;
   }
 
+  var levels = { good: 'Good at', ok: 'OK at', interested: 'Interested, not good at it yet' };
+
+  // Full, half and empty circles for the three levels.
+  function drawMark(parent, x, y, kind, colour) {
+    if (kind === 'milestone') {
+      svg('rect', { x: x - 5, y: y - 5, width: 10, height: 10, transform: 'rotate(45 ' + x + ' ' + y + ')', fill: colour, stroke: '#fff', 'stroke-width': 2 }, parent);
+      return;
+    }
+    svg('circle', { cx: x, cy: y, r: 8, fill: '#fff' }, parent);
+    var ring = svg('circle', { cx: x, cy: y, r: 5, fill: kind === 'good' ? colour : '#fff', stroke: colour, 'stroke-width': 2 }, parent);
+    if (kind === 'planned') ring.setAttribute('stroke-dasharray', '2.2 1.7');
+    if (kind === 'ok') svg('path', { d: 'M' + x + ',' + (y - 5) + 'a5,5 0 0 0 0,10z', fill: colour }, parent);
+  }
+
+  // A question mark after a name means its dates still need confirming.
+  function label(item) {
+    return item.name + (item.planned ? ' (from ' + item.year + ')' : '') + (item.check ? ' ?' : '');
+  }
+
   function draw() {
     var width = plot.clientWidth;
     if (!width) return;
     plot.textContent = '';
     var left = 24, right = width - 14;
-    function x(year) { return left + (year - first) / (last - first) * (right - left); }
+    function x(year) { return left + (year - first) / (axisEnd - first) * (right - left); }
 
     var chart = svg('svg', { role: 'group', 'aria-label': 'What led to what, ' + first + ' to ' + last }, plot);
     var font = getComputedStyle(plot).fontFamily;
@@ -74,7 +94,7 @@
     function pack(items, top) {
       var rows = [];
       items.forEach(function (s) {
-        var w = ctx.measureText(s.name).width + 14;
+        var w = ctx.measureText(label(s)).width + 14;
         var end = s.x2 || s.x;
         s.flip = end + w > width;
         var from = s.flip ? s.x - w : s.x - 8, to = s.flip ? end + 8 : end + w;
@@ -136,21 +156,10 @@
     });
     var nodeEls = data.skills.map(function (s) {
       var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': s.name + ', ' + s.year }, map);
-      var w = ctx.measureText(s.name).width + 12;
+      var w = ctx.measureText(label(s)).width + 12;
       svg('rect', { x: s.flip ? s.x - w : s.x - 9, y: s.y - 10, width: w + 9, height: 20, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
-      // A hollow mark means the year still needs confirming.
-      var colour = domains[s.domain].color;
-      var paint = s.check
-        ? { fill: '#fff', stroke: colour, 'stroke-width': 2 }
-        : { fill: colour, stroke: '#fff', 'stroke-width': 2 };
-      var mark;
-      if (s.type === 'milestone') {
-        mark = svg('rect', { x: s.x - 5, y: s.y - 5, width: 10, height: 10, transform: 'rotate(45 ' + s.x + ' ' + s.y + ')' }, g);
-      } else {
-        mark = svg('circle', { cx: s.x, cy: s.y, r: s.check ? 5 : 6 }, g);
-      }
-      for (var k in paint) mark.setAttribute(k, paint[k]);
-      svg('text', { x: s.flip ? s.x - 10 : s.x + 10, y: s.y + 4, 'text-anchor': s.flip ? 'end' : 'start' }, g).textContent = s.name;
+      drawMark(g, s.x, s.y, s.planned ? 'planned' : s.type === 'milestone' ? 'milestone' : s.level, domains[s.domain].color);
+      svg('text', { x: s.flip ? s.x - 10 : s.x + 10, y: s.y + 4, 'text-anchor': s.flip ? 'end' : 'start' }, g).textContent = label(s);
       interactive(g, s);
       return g;
     });
@@ -161,13 +170,13 @@
       svg('text', { x: 0, y: careerTop + 18, 'class': 'ls-heading' }, chart).textContent = 'Education & jobs';
       careerEls = data.career.map(function (c) {
         var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': c.name + ', ' + period(c) }, map);
-        var w = ctx.measureText(c.name).width + 12;
+        var w = ctx.measureText(label(c)).width + 12;
         svg('rect', { x: c.flip ? c.x - w : c.x - 4, y: c.y - 10, width: c.x2 - c.x + w + 4, height: 20, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
         svg('rect', {
           x: c.x, y: c.y - 4, width: c.x2 - c.x, height: 8, rx: 4,
-          'class': 'ls-span' + (c.kind === 'study' ? ' is-study' : '') + (c.check ? ' is-check' : '')
+          'class': 'ls-span' + (c.kind === 'study' ? ' is-study' : '')
         }, g);
-        svg('text', { x: c.flip ? c.x - 6 : c.x2 + 6, y: c.y + 4, 'text-anchor': c.flip ? 'end' : 'start' }, g).textContent = c.name;
+        svg('text', { x: c.flip ? c.x - 6 : c.x2 + 6, y: c.y + 4, 'text-anchor': c.flip ? 'end' : 'start' }, g).textContent = label(c);
         interactive(g, c);
         return g;
       });
@@ -267,17 +276,14 @@
       var hubs = data.skills.map(function (s) { return [reach(s, 'sources').size * reach(s, 'targets').size, s]; })
         .sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3);
       list('Where the most paths cross:', hubs.map(function (h) { return h[1]; }));
-      var note = '◆ marks a milestone.';
-      if (careerToggle.checked) note = 'Choose a job or degree to see what began during it. ' + note;
-      if (data.skills.some(function (s) { return s.check; })) note += ' Hollow marks have dates still to be confirmed.';
-      if (links.some(function (l) { return l.draft; })) note += ' Dashed lines are draft links, still to be confirmed.';
+      var note = careerToggle.checked ? 'Choose a job or degree to see what began during it.' : 'Choose any mark to trace its path.';
       html('p', note, detail, 'ls-note');
       return;
     }
     html('button', 'Clear', detail, 'ls-clear').addEventListener('click', function () { pick(null); });
     var title = html('p', '', detail);
     html('strong', skill.name, title);
-    if (skill.kind !== 'direction') title.appendChild(document.createTextNode(', ' + (skill.kind ? period(skill) : skill.year) + (skill.check ? ' (dates to be confirmed)' : '')));
+    if (skill.kind !== 'direction') title.appendChild(document.createTextNode(', ' + (skill.kind ? period(skill) : skill.planned ? 'planned from ' + skill.year : skill.year) + (skill.check ? ' (dates to be confirmed)' : '')));
     if (skill.kind === 'direction') {
       list('Skills that serve it' + (skill.check ? ' (draft)' : '') + ':', skill.serves);
       if (skill.project) html('a', skill.project, html('p', 'Project: ', detail)).href = skill.projectUrl;
@@ -286,6 +292,7 @@
       return;
     }
     if (!skill.kind) {
+      if (skill.level && !skill.planned) html('p', levels[skill.level] + (data.levelsDraft ? ' (draft rating)' : ''), detail);
       list('Led on from:', skill.sources, function (s) { return isDraft(s, skill); });
       list('Led to:', skill.targets, function (s) { return isDraft(skill, s); });
     }
@@ -302,7 +309,7 @@
     shownYear = year;
     range.value = year;
     root.querySelector('.ls-year').textContent = year;
-    view.nodes.forEach(function (el, i) { el.classList.toggle('ls-later', data.skills[i].year > year); });
+    view.nodes.forEach(function (el, i) { el.classList.toggle('ls-later', data.skills[i].planned ? year < last : data.skills[i].year > year); });
     view.career.forEach(function (el, i) { el.classList.toggle('ls-later', data.career[i].from > year); });
     view.links.forEach(function (el, i) { el.classList.toggle('ls-later', links[i].target.year > year); });
   }
@@ -339,6 +346,25 @@
     return el;
   });
   directionBar.hidden = !directionEls.length;
+
+  var legend = root.querySelector('.ls-legend');
+  function legendItem(kind, text) {
+    var li = html('li', '', legend);
+    drawMark(svg('svg', { width: 16, height: 16, 'aria-hidden': 'true' }, li), 8, 8, kind, '#5b6670');
+    html('span', text, li);
+  }
+  function has(test) { return data.skills.some(test); }
+  legendItem('good', levels.good);
+  legendItem('ok', levels.ok);
+  legendItem('interested', levels.interested);
+  legendItem('milestone', 'Milestone');
+  if (has(function (s) { return s.planned; })) legendItem('planned', 'Planned');
+  var drafts = [];
+  if (data.levelsDraft) drafts.push('Ratings are drafts.');
+  if (has(function (s) { return s.check; }) || data.career.some(function (c) { return c.check; })) drafts.push('A ? means the date is a guess.');
+  if (links.some(function (l) { return l.draft; })) drafts.push('Dashed lines are draft links.');
+  if (drafts.length) html('li', drafts.join(' '), legend, 'ls-draft');
+  legend.hidden = false;
 
   careerToggle.addEventListener('change', function () {
     picked = null;

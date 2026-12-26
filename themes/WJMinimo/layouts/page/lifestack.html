@@ -22,7 +22,7 @@
       {{- errorf "data/skills.yaml: no blog post named %q" . -}}
     {{- end -}}
   {{- end -}}
-  {{- $skills = $skills | append (dict "id" .id "name" .name "domain" .domain "year" .year "type" (.type | default "skill") "from" (.from | default slice) "maybe" (.maybe | default slice) "check" (.check | default false) "posts" $posts) -}}
+  {{- $skills = $skills | append (dict "id" .id "name" .name "domain" .domain "year" .year "type" (.type | default "skill") "from" (.from | default slice) "maybe" (.maybe | default slice) "check" (.check | default false) "level" (.level | default "") "planned" (.planned | default false) "posts" $posts) -}}
 {{- end -}}
 <link rel="stylesheet" href="{{ "css/skills-chart.css" | relURL }}">
 
@@ -37,11 +37,12 @@
       <label><input type="checkbox" class="ls-career-toggle"> Show education &amp; jobs</label>
     </div>
     <div class="ls-directions" hidden><span>Purpose:</span></div>
+    <ul class="ls-legend" hidden></ul>
     <div class="ls-plot"></div>
     <div class="ls-detail" aria-live="polite" hidden></div>
   </div>
 
-  <script type="application/json" id="lifestack-data">{{ dict "domains" site.Data.skills.domains "directions" $directions "career" site.Data.skills.career "skills" $skills | jsonify | safeJS }}</script>
+  <script type="application/json" id="lifestack-data">{{ dict "domains" site.Data.skills.domains "levelsDraft" (site.Data.skills.levels_draft | default false) "directions" $directions "career" site.Data.skills.career "skills" $skills | jsonify | safeJS }}</script>
   <script src="{{ "js/skills-chart.js" | relURL }}" defer></script>
 </section>
 {{ end }}
