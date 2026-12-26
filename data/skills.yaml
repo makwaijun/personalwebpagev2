@@ -94,16 +94,16 @@ skills:
   - { id: pm, name: Project management, domain: lead, year: 2012 }
   - { id: officer, name: Commissioned officer, domain: lead, year: 2011, type: milestone, maybe: [miltraining], posts: [post26] }
   - { id: leadership, name: Leadership, domain: lead, year: 2012, from: [officer], posts: [Post93] }
-  - { id: staffwork, name: Staff work, domain: lead, year: 2021, check: true, maybe: [orgstrategy, logistics], posts: [Post106] }
+  - { id: staffwork, name: Staff work, domain: lead, year: 2021, check: true, maybe: [strategy, logistics], posts: [Post106] }
   - { id: captain, name: Command as a Captain, domain: lead, year: 2024, type: milestone, maybe: [leadership, logistics], posts: [Post121, Post138] }
   - { id: gm, name: General management, domain: lead, year: 2025, maybe: [staffwork, captain, bizdev, finance], posts: [Post133, Post141] }
 
   # Business
   - { id: demand, name: Demand planning, domain: business, year: 2015 }
-  - { id: orgstrategy, name: Organisational strategy, domain: business, year: 2019 }
+  - { id: strategy, name: Strategic planning, domain: business, year: 2019 }
   - { id: forecasting, name: Forecasting, domain: business, year: 2019, maybe: [demand] }
   - { id: vinearth, name: "Vinearth, wine import", domain: business, year: 2020, type: milestone, posts: [Post55, Post97] }
   - { id: finance, name: Finance & investor relations, domain: business, year: 2022, check: true, posts: [Post113, Post128] }
-  - { id: bizdev, name: Business development, domain: business, year: 2023, check: true, maybe: [vinearth, orgstrategy], posts: [Post98, Post113] }
+  - { id: bizdev, name: Business development, domain: business, year: 2023, check: true, maybe: [vinearth, strategy], posts: [Post98, Post113] }
   - { id: sales, name: Sales, domain: business, year: 2023, check: true, maybe: [vinearth], posts: [Post113] }
   - { id: marketing, name: Marketing, domain: business, year: 2023, check: true, maybe: [vinearth], posts: [Post113] }
