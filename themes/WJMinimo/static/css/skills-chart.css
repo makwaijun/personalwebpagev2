@@ -1,5 +1,5 @@
 .lifestack { color: var(--wj-text); }
-.lifestack h1 { color: var(--wj-navy); text-align: center; }
+.lifestack h1 { margin-bottom: 12px; color: var(--wj-navy); text-align: center; text-wrap: balance; }
 .lifestack .ls-intro { max-width: 640px; margin: 0 auto 24px; text-align: center; text-wrap: balance; }
 
 #lifestack {
@@ -47,6 +47,8 @@
 .ls-plot { position: relative; }
 .ls-plot svg { display: block; width: 100%; overflow: visible; }
 .ls-plot text { font-family: inherit; font-size: 12px; fill: var(--wj-text); }
+.ls-plot .ls-axis { position: sticky; top: 0; z-index: 2; background: var(--wj-white); box-shadow: 0 1px 0 var(--wj-border); }
+.ls-back { fill: var(--wj-white); }
 .ls-plot .ls-muted { fill: var(--wj-text-muted); }
 .ls-plot .ls-heading { font-size: 13px; font-weight: 700; fill: var(--wj-navy); }
 .ls-grid { stroke: var(--wj-border); }
@@ -66,6 +68,7 @@
 .ls-node:focus-visible .ls-hit { stroke: var(--wj-accent); stroke-width: 2; }
 .ls-later { display: none; }
 .is-tracing .ls-node { opacity: .2; }
+.is-tracing .ls-step-line:not(.is-on) { opacity: .12; }
 .is-tracing .ls-link { opacity: .06; }
 .is-tracing .ls-node.is-on { opacity: 1; }
 .is-tracing .ls-link.is-on { opacity: 1; stroke: var(--wj-navy); stroke-width: 2; }
@@ -78,13 +81,19 @@
   border-top: 1px solid var(--wj-border);
   border-radius: 0 0 8px 8px;
 }
-.ls-detail.is-open { position: sticky; bottom: 0; z-index: 3; }
+.ls-detail.is-open { position: sticky; bottom: 0; z-index: 3; max-height: 45vh; overflow-y: auto; }
 .ls-detail p { margin: 0 0 4px; }
+.ls-detail a { color: var(--wj-accent); text-decoration: underline; }
 .ls-detail button { padding: 0; color: var(--wj-accent); background: none; border: 0; text-decoration: underline; }
 .ls-detail .ls-clear { float: right; margin-left: 12px; }
 .ls-note { color: var(--wj-text-muted); font-size: 13px; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .ls-node, .ls-link, .ls-step-line { transition: opacity .15s; }
+}
+
 @media (max-width: 600px) {
+  .lifestack h1 { font-size: 30px; }
   #lifestack { padding: 14px 10px; }
   .ls-detail { margin: 12px -10px -14px; padding: 12px; }
 }

@@ -88,8 +88,11 @@
     if (!width) return;
     plot.textContent = '';
     var left = 24, right = width - 14;
+    var rowHeight = width < 600 ? 24 : 20; // room for a fingertip on phones
     function x(year) { return left + (year - first) / (axisEnd - first) * (right - left); }
 
+    // The years stay in view while the chart scrolls.
+    var axis = svg('svg', { 'class': 'ls-axis', viewBox: '0 0 ' + width + ' 24', height: 24, 'aria-hidden': 'true' }, plot);
     var chart = svg('svg', { role: 'group', 'aria-label': 'What led to what, ' + first + ' to ' + last }, plot);
     var font = getComputedStyle(plot).fontFamily;
     var ctx = document.createElement('canvas').getContext('2d');
@@ -110,11 +113,11 @@
         var box = extent(s, s.flip), row = 0;
         while (rows[row] && !fits(rows[row], box)) row++;
         (rows[row] = rows[row] || []).push(box);
-        s.y = top + row * 20;
+        s.y = top + row * rowHeight;
       });
     }
 
-    var gridTop = 24, y = gridTop + 4;
+    var gridTop = 0, y = 0;
     var steps = stepToggle.checked ? data.stepChanges : [];
     var career = careerToggle.checked ? data.career : [];
     career.forEach(function (c) {
@@ -150,7 +153,7 @@
       // Education and jobs fill the gaps left in the field they belong to.
       pack(career.filter(here), rows, top + 38);
       steps.forEach(function (t) { if (t.lane === d.id) t.y = top + 14; });
-      y = top + 40 + rows.length * 20;
+      y = top + 40 + rows.length * rowHeight;
       return { domain: d, top: top };
     });
     var height = y + 22;
@@ -160,7 +163,7 @@
     if (axisEnd > now) {
       var nextX = x(now + 0.5);
       svg('rect', { x: nextX, y: gridTop, width: width - nextX, height: height - 20 - gridTop, 'class': 'ls-next' }, chart);
-      svg('text', { x: width, y: 14, 'text-anchor': 'end', 'class': 'ls-heading' }, chart).textContent = 'Next';
+      svg('text', { x: width, y: 14, 'text-anchor': 'end', 'class': 'ls-heading' }, axis).textContent = 'Next';
     }
     var bands = svg('g', {}, chart);
 
@@ -168,9 +171,8 @@
     var step = width < 600 ? 10 : 5;
     for (var yr = Math.ceil(first / step) * step; yr <= last; yr += step) {
       svg('line', { x1: x(yr), x2: x(yr), y1: gridTop, y2: height - 20, 'class': 'ls-grid' }, chart);
-      [14, height - 4].forEach(function (ty) {
-        svg('text', { x: x(yr), y: ty, 'text-anchor': 'middle', 'class': 'ls-muted' }, chart).textContent = yr;
-      });
+      svg('text', { x: x(yr), y: 14, 'text-anchor': 'middle', 'class': 'ls-muted' }, axis).textContent = yr;
+      svg('text', { x: x(yr), y: height - 4, 'text-anchor': 'middle', 'class': 'ls-muted' }, chart).textContent = yr;
     }
 
     // Lanes, links, then skills on top
@@ -180,6 +182,10 @@
       svg('text', { x: 16, y: lane.top + 18, 'class': 'ls-heading' }, chart).textContent = lane.domain.name;
     });
     var map = svg('g', {}, chart);
+    // Keeps lines from running through a name.
+    function backing(g, bx, by, w, flip) {
+      svg('rect', { x: bx + (flip ? 5 : 0), y: by - 8, width: w - 5, height: 16, 'class': 'ls-back' }, g);
+    }
     var stepLines = steps.map(function (t) {
       return svg('line', { x1: t.x, x2: t.x, y1: gridTop, y2: height - 20, 'class': 'ls-step-line' }, map);
     });
@@ -197,7 +203,8 @@
     var nodeEls = data.skills.map(function (s) {
       var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': s.name + ', ' + s.year }, map);
       var w = ctx.measureText(s.name).width + 12;
-      svg('rect', { x: s.flip ? s.x - w : s.x - 9, y: s.y - 10, width: w + 9, height: 20, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
+      svg('rect', { x: s.flip ? s.x - w : s.x - 9, y: s.y - rowHeight / 2, width: w + 9, height: rowHeight, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
+      backing(g, s.flip ? s.x - w : s.x, s.y, w, s.flip);
       drawMark(g, s.x, s.y, s.planned ? 'planned' : s.type === 'milestone' ? 'milestone' : s.level, domains[s.domain].color);
       svg('text', { x: s.flip ? s.x - 10 : s.x + 10, y: s.y + 4, 'text-anchor': s.flip ? 'end' : 'start' }, g).textContent = s.name;
       interactive(g, s);
@@ -207,7 +214,8 @@
     var stepEls = steps.map(function (t) {
       var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': 'Step change: ' + t.name + ', ' + t.year }, map);
       var w = ctx.measureText(t.name).width + 12;
-      svg('rect', { x: t.flip ? t.x - w : t.x - 9, y: t.y - 10, width: w + 9, height: 20, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
+      svg('rect', { x: t.flip ? t.x - w : t.x - 9, y: t.y - rowHeight / 2, width: w + 9, height: rowHeight, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
+      backing(g, t.flip ? t.x - w : t.x, t.y, w, t.flip);
       drawMark(g, t.x, t.y, 'step');
       svg('text', { x: t.flip ? t.x - 10 : t.x + 10, y: t.y + 4, 'text-anchor': t.flip ? 'end' : 'start' }, g).textContent = t.name;
       interactive(g, t);
@@ -217,7 +225,8 @@
     var careerEls = career.map(function (c) {
       var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': c.name + ', ' + period(c) }, map);
       var w = ctx.measureText(c.name).width + 12;
-      svg('rect', { x: c.flip ? c.x - w : c.x - 4, y: c.y - 10, width: c.x2 - c.x + w + 4, height: 20, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
+      svg('rect', { x: c.flip ? c.x - w : c.x - 4, y: c.y - rowHeight / 2, width: c.x2 - c.x + w + 4, height: rowHeight, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
+      backing(g, c.flip ? c.x - w : c.x2, c.y, w, c.flip);
       svg('rect', {
         x: c.x, y: c.y - 4, width: c.x2 - c.x, height: 8, rx: 4,
         'class': 'ls-span' + (c.kind === 'study' ? ' is-study' : '')
@@ -244,7 +253,6 @@
     el.addEventListener('click', toggle);
     el.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-      if (e.key === 'Escape') pick(null);
     });
   }
 
@@ -440,6 +448,10 @@
       pick(null);
     });
   });
+
+  // Escape or a click on empty space clears the choice.
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && picked) pick(null); });
+  plot.addEventListener('click', function (e) { if (picked && !e.target.closest('.ls-node')) pick(null); });
 
   root.querySelector('.ls-controls').hidden = false;
   detail.hidden = false;
