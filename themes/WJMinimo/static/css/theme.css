@@ -104,6 +104,10 @@ a:hover {
 #main h2 a, #main h3 a { color: var(--wj-text); text-decoration: none; }
 #main h2 a:hover, #main h3 a:hover { color: var(--wj-accent); text-decoration: underline; }
 
+/* Blog list: date and title on one row */
+.post-list li { display: flex; padding: .35rem 0; }
+.post-list time { flex: 0 0 4.5rem; color: var(--wj-text-muted); }
+
 /* Year-grouped archive rows */
 #main h2.text-muted { color: var(--wj-navy) !important; border-color: var(--wj-border) !important; }
 #main .border-bottom { border-color: var(--wj-border) !important; }

@@ -1,0 +1,2 @@
+# The blog is now one list, so old numbered pages go to it
+/blog/page/*  /blog/  301

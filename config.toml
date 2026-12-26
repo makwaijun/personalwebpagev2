@@ -24,6 +24,7 @@ copyright = "© 2020-2024, Wai Jun Mak"
     weight = 5
 
 [params]
+  images = ["img/social-card.png"]  # default link-preview image
   author = "Wai Jun Mak"
   author_email = "mak.waijun@gmail.com"
 
@@ -44,10 +45,8 @@ copyright = "© 2020-2024, Wai Jun Mak"
 
   [[params.social]]
     name = "Goodreads"
-    url  = "https://www.goodreads.com/user/show/"
+    url  = "https://www.goodreads.com/user/show/17959759-wj"
     icon = "fab fa-goodreads"
-
-  blog_paginate = 10            # blog page size (used by list.html)
 
 [Social]
 linkedin = "your-linkedin-url"
