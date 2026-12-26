@@ -4,6 +4,9 @@
 # directions: what it is all for, shown as buttons above the chart.
 #          skills lists what serves it; project is a card on /projects/.
 #          check: true marks the skills list as a draft.
+# turning_points: moments that changed direction, drawn as a line down the chart.
+#          why is one short sentence; skills are the ones it opened up;
+#          skills_draft: true marks that list as a draft.
 # career:  education and jobs, shown when "Show education & jobs" is on.
 #          kind is "study" or "work"; leave out "to" if it is still going.
 # skills:
@@ -47,14 +50,35 @@ directions:
     posts: [Post32, Post110]
     check: true
 
+turning_points:
+  - name: Masters at Cambridge
+    year: 2016
+    why: It greatly expanded my interest in systems thinking.
+    skills: [sustainability, complexity]
+  - name: Strategic planning at EDB
+    year: 2017
+    check: true
+    why: I worked on geopolitics and economic development.
+    skills: [strategy, geopolitics, econdev, econcomplex]
+    skills_draft: true
+  - name: Hydroleap and Vinearth
+    year: 2020
+    why: I left government for a startup, and started a wine business on the side.
+    skills: [vinearth, finance]
+  - name: Moving to China as a GM
+    year: 2026
+    why: I moved to China to lead as a General Manager.
+    skills: [chinese]
+    skills_draft: true
+
 career:
   - { name: National service, kind: work, from: 2010, to: 2012 }
   - { name: Engineering degree, kind: study, from: 2012, to: 2016, check: true }
   - { name: "P&G", kind: work, from: 2015, to: 2015 }
   - { name: "Sustainability masters, Cambridge", kind: study, from: 2016, to: 2017, check: true }
   - { name: Siemens, kind: work, from: 2017, to: 2017 }
-  - { name: Singapore Government, kind: work, from: 2017, to: 2020, check: true }
-  - { name: Water technology startup, kind: work, from: 2020, to: 2021, check: true }
+  - { name: "EDB, Singapore Government", kind: work, from: 2017, to: 2020, check: true }
+  - { name: Hydroleap, kind: work, from: 2020, to: 2021, check: true }
   - { name: "Clean fuel startup, Chief of Staff", kind: work, from: 2021, to: 2025, check: true }
   - { name: Materials science studies, kind: study, from: 2024, check: true }
   - { name: "General Manager, China", kind: work, from: 2026 }
@@ -88,6 +112,7 @@ skills:
   - { id: complexity, name: Complexity theory, domain: systems, year: 2016, level: good, from: [sustainability], posts: [post7, Post102] }
   - { id: politics, name: Politics, domain: systems, year: 2016, level: ok, from: [complexity] }
   - { id: philosophy, name: Philosophy, domain: systems, year: 2016, level: ok, posts: [Post101] }
+  - { id: psychoanalysis, name: Psychoanalysis of self and others, domain: systems, year: 2017, level: good, check: true }
   - { id: geopolitics, name: Geopolitics, domain: systems, year: 2019, level: good, from: [politics], posts: [Post91] }
   - { id: econcomplex, name: Economic complexity, domain: systems, year: 2019, level: ok, from: [complexity], posts: [post7] }
   - { id: econdev, name: Economic development, domain: systems, year: 2019, level: good, maybe: [econcomplex], posts: [post64] }
@@ -115,7 +140,7 @@ skills:
   - { id: pm, name: Project management, domain: lead, year: 2012, level: good }
   - { id: officer, name: Commissioned officer, domain: lead, year: 2011, type: milestone, maybe: [miltraining], posts: [post26] }
   - { id: leadership, name: Leadership, domain: lead, year: 2012, level: good, from: [officer], posts: [Post93] }
-  - { id: staffwork, name: Staff work, domain: lead, year: 2021, level: good, check: true, maybe: [strategy, logistics], posts: [Post106] }
+  - { id: staffwork, name: Staff work, domain: lead, year: 2021, level: good, check: true, from: [psychoanalysis], maybe: [strategy, logistics], posts: [Post106] }
   - { id: captain, name: Command as a Captain, domain: lead, year: 2024, type: milestone, maybe: [leadership, logistics], posts: [Post121, Post138] }
   - { id: gm, name: General management, domain: lead, year: 2025, level: ok, maybe: [staffwork, captain, bizdev, finance], posts: [Post133, Post141] }
 

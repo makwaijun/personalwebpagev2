@@ -51,6 +51,10 @@
 .ls-plot .ls-heading { font-size: 13px; font-weight: 700; fill: var(--wj-navy); }
 .ls-grid { stroke: var(--wj-border); }
 .ls-band { fill: var(--wj-accent-light); }
+.ls-next { fill: #f3f5f8; }
+.ls-turn { stroke: var(--wj-navy); stroke-width: 1.5; opacity: .35; }
+.ls-turn.is-on { stroke-width: 2; opacity: 1; }
+.ls-flag { fill: var(--wj-navy); }
 .ls-span { fill: var(--wj-navy); }
 .ls-span.is-study { fill: var(--wj-accent); }
 
