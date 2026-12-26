@@ -27,6 +27,18 @@
 }
 .ls-play:hover { background: var(--wj-navy); }
 
+.ls-directions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.ls-directions[hidden] { display: none; }
+.ls-directions button {
+  padding: 4px 12px;
+  font-size: 14px;
+  color: var(--wj-navy);
+  background: var(--wj-accent-light);
+  border: 1px solid var(--wj-accent);
+  border-radius: 16px;
+}
+.ls-directions button:hover, .ls-directions button[aria-pressed="true"] { color: #fff; background: var(--wj-accent); }
+
 .ls-plot { position: relative; }
 .ls-plot svg { display: block; width: 100%; overflow: visible; }
 .ls-plot text { font-family: inherit; font-size: 12px; fill: var(--wj-text); }

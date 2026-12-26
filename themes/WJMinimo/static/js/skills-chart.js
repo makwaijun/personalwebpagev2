@@ -29,10 +29,11 @@
   var years = data.skills.map(function (s) { return s.year; })
     .concat(data.career.map(function (c) { return c.to || c.from; }));
   var now = Math.max.apply(null, years);
+  data.directions.forEach(function (d) { d.serves = d.skills.map(function (id) { return byId[id]; }).filter(Boolean); });
   data.career.forEach(function (c) { c.end = c.to || now; });
   var first = Math.min.apply(null, years);
   var last = now;
-  var shownYear = last, picked = null, timer = null, view = null;
+  var shownYear = last, picked = null, timer = null, view = null, directionEls = [];
 
   function svg(tag, attrs, parent) {
     var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -200,13 +201,20 @@
   // Highlight a skill's whole chain, or everything begun during a job or degree.
   function trace(item) {
     var skill = item && item.kind ? null : item;
-    var career = item && item.kind ? item : null;
+    var direction = item && item.kind === 'direction' ? item : null;
+    var career = item && item.kind && !direction ? item : null;
     var on = new Set(), back = new Set(), forward = new Set();
     if (skill) {
       back = reach(skill, 'sources');
       forward = reach(skill, 'targets');
       on = new Set([skill].concat(Array.from(back), Array.from(forward)));
     }
+    if (direction) {
+      // Everything that serves the direction, and all the roots of those skills.
+      direction.serves.forEach(function (s) { on.add(s); reach(s, 'sources', back); });
+      back.forEach(function (s) { on.add(s); });
+    }
+    directionEls.forEach(function (el, i) { el.setAttribute('aria-pressed', data.directions[i] === picked); });
     view.bands.textContent = '';
     if (career) {
       on = new Set(startedDuring(career));
@@ -224,12 +232,12 @@
     view.map.classList.toggle('is-tracing', !!item);
     view.nodes.forEach(function (el, i) {
       el.classList.toggle('is-on', on.has(data.skills[i]));
-      el.classList.toggle('is-picked', data.skills[i] === skill);
+      el.classList.toggle('is-picked', data.skills[i] === skill || !!direction && direction.serves.indexOf(data.skills[i]) >= 0);
       el.setAttribute('aria-pressed', data.skills[i] === picked);
     });
     view.links.forEach(function (el, i) {
       var a = links[i].source, b = links[i].target;
-      el.classList.toggle('is-on',
+      el.classList.toggle('is-on', direction ? on.has(a) && on.has(b) :
         (back.has(a) && (back.has(b) || b === skill)) || (forward.has(b) && (forward.has(a) || a === skill)));
     });
   }
@@ -269,13 +277,18 @@
     html('button', 'Clear', detail, 'ls-clear').addEventListener('click', function () { pick(null); });
     var title = html('p', '', detail);
     html('strong', skill.name, title);
-    title.appendChild(document.createTextNode(', ' + (skill.kind ? period(skill) : skill.year) + (skill.check ? ' (dates to be confirmed)' : '')));
-    if (skill.kind) {
+    if (skill.kind !== 'direction') title.appendChild(document.createTextNode(', ' + (skill.kind ? period(skill) : skill.year) + (skill.check ? ' (dates to be confirmed)' : '')));
+    if (skill.kind === 'direction') {
+      list('Skills that serve it' + (skill.check ? ' (draft)' : '') + ':', skill.serves);
+      if (skill.project) html('a', skill.project, html('p', 'Project: ', detail)).href = skill.projectUrl;
+    } else if (skill.kind) {
       list('Began during this time:', startedDuring(skill));
       return;
     }
-    list('Led on from:', skill.sources, function (s) { return isDraft(s, skill); });
-    list('Led to:', skill.targets, function (s) { return isDraft(skill, s); });
+    if (!skill.kind) {
+      list('Led on from:', skill.sources, function (s) { return isDraft(s, skill); });
+      list('Led to:', skill.targets, function (s) { return isDraft(skill, s); });
+    }
     if (skill.posts.length) {
       var p = html('p', 'Read: ', detail);
       skill.posts.forEach(function (post, i) {
@@ -317,6 +330,15 @@
     if (picked && (picked.year || picked.from) > +range.value) pick(null);
     showYear(+range.value);
   });
+
+  var directionBar = root.querySelector('.ls-directions');
+  directionEls = data.directions.map(function (d) {
+    var el = html('button', d.name, directionBar);
+    el.type = 'button';
+    el.addEventListener('click', function () { pick(picked === d ? null : d); });
+    return el;
+  });
+  directionBar.hidden = !directionEls.length;
 
   careerToggle.addEventListener('change', function () {
     picked = null;

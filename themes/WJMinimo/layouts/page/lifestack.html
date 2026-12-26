@@ -1,6 +1,18 @@
 {{ define "main" }}
 {{- /* Skills chart. Data: data/skills.yaml. Script: static/js/skills-chart.js */ -}}
 {{- $skills := slice -}}
+{{- $directions := slice -}}
+{{- range site.Data.skills.directions -}}
+  {{- $posts := slice -}}
+  {{- range .posts -}}
+    {{- with site.GetPage (printf "/blog/%s.md" .) -}}
+      {{- $posts = $posts | append (dict "title" .Title "url" .RelPermalink) -}}
+    {{- else -}}
+      {{- errorf "data/skills.yaml: no blog post named %q" . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $directions = $directions | append (dict "kind" "direction" "name" .name "skills" .skills "project" .project "projectUrl" ("projects/" | relURL) "check" (.check | default false) "posts" $posts) -}}
+{{- end -}}
 {{- range site.Data.skills.skills -}}
   {{- $posts := slice -}}
   {{- range .posts -}}
@@ -24,11 +36,12 @@
       <label class="ls-years">Up to <output class="ls-year"></output> <input type="range" class="ls-range" step="1"></label>
       <label><input type="checkbox" class="ls-career-toggle"> Show education &amp; jobs</label>
     </div>
+    <div class="ls-directions" hidden><span>Purpose:</span></div>
     <div class="ls-plot"></div>
     <div class="ls-detail" aria-live="polite" hidden></div>
   </div>
 
-  <script type="application/json" id="lifestack-data">{{ dict "domains" site.Data.skills.domains "career" site.Data.skills.career "skills" $skills | jsonify | safeJS }}</script>
+  <script type="application/json" id="lifestack-data">{{ dict "domains" site.Data.skills.domains "directions" $directions "career" site.Data.skills.career "skills" $skills | jsonify | safeJS }}</script>
   <script src="{{ "js/skills-chart.js" | relURL }}" defer></script>
 </section>
 {{ end }}

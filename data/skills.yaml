@@ -1,6 +1,9 @@
 # The Lifestack chart at /lifestack/. Edit this file to change the chart.
 #
 # domains: the coloured lanes, in display order.
+# directions: what it is all for, shown as buttons above the chart.
+#          skills lists what serves it; project is a card on /projects/.
+#          check: true marks the skills list as a draft.
 # career:  education and jobs, shown when "Show education & jobs" is on.
 #          kind is "study" or "work"; leave out "to" if it is still going.
 # skills:
@@ -24,6 +27,18 @@ domains:
   - { id: body,     name: "Sport & outdoors",      color: "#ee7fac" }
   - { id: lead,     name: "Leadership & service",  color: "#008a17" }
   - { id: business, name: "Business",              color: "#6a4ce2" }
+
+directions:
+  - name: Climate change mitigation
+    skills: [sustainability, hydrogen, materials]
+    project: Semp-Re
+    posts: [Post95, Post110]
+    check: true
+  - name: Climate change adaptation
+    skills: [sustainability, scenario]
+    project: Heat Stress
+    posts: [Post32, Post110]
+    check: true
 
 career:
   - { name: National service, kind: work, from: 2010, to: 2012 }
