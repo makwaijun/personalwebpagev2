@@ -64,7 +64,7 @@ turning_points:
     skills_draft: true
   - name: Hydroleap and Vinearth
     year: 2020
-    why: I left government for a startup, and started a wine business on the side.
+    why: I left government for a startup, then started a wine business on the side.
     skills: [vinearth, finance]
   - name: Moving to China
     year: 2026
@@ -74,18 +74,19 @@ turning_points:
 
 career:
   - { name: National service, kind: work, from: 2010, to: 2012 }
-  - { name: Engineering degree, note: "Chemical engineering, UCL.", kind: study, from: 2012, to: 2015, check: true }
+  - { name: Engineering degree, note: "Chemical engineering, UCL.", kind: study, from: 2012, to: 2015 }
   - { name: Siemens internship, kind: work, from: 2013, to: 2013 }
   - { name: "P&G internship", kind: work, from: 2015, to: 2015 }
   - { name: "Sustainability masters, Cambridge", kind: study, from: 2015, to: 2016 }
   - { name: Siemens graduate programme, kind: work, from: 2017, to: 2017 }
   - { name: "EDB, Singapore Government", kind: work, from: 2017, to: 2020 }
   - { name: Hydroleap, note: Head of Strategy and Finance at a water technology startup., kind: work, from: 2020, to: 2022 }
-  - { name: Sydrogen, note: Clean fuel startup., kind: work, from: 2022, to: 2025, check: true }
+  - { name: Sydrogen, note: Clean fuel startup., kind: work, from: 2022, to: 2025 }
   - { name: Chief of Staff, note: At Sydrogen., kind: work, from: 2022, to: 2022 }
-  - { name: Strategic Marketing Manager, note: At Sydrogen., kind: work, from: 2022, to: 2023, check: true }
-  - { name: Head of BD, note: Head of business development at Sydrogen., kind: work, from: 2025, to: 2025 }
-  - { name: Materials science studies, note: "Part-time masters, NUS.", kind: study, from: 2024, check: true }
+  - { name: Strategic Marketing Manager, note: At Sydrogen., kind: work, from: 2022, to: 2023 }
+  - { name: Head of BD, note: Head of business development at Sydrogen., kind: work, from: 2024, to: 2024 }
+  - { name: Deputy GM, note: Deputy General Manager at Sydrogen., kind: work, from: 2025, to: 2025 }
+  - { name: Materials science studies, note: "Part-time masters, NUS.", kind: study, from: 2024 }
   - { name: "General Manager, China", kind: work, from: 2026 }
 
 skills:
@@ -95,7 +96,7 @@ skills:
   - { id: physics, name: Physics, domain: science, year: 2010, level: ok }
   - { id: chemeng, name: Chemical engineering, domain: science, year: 2012, level: ok, from: [maths, chemistry, physics], posts: [Post81] }
   - { id: hydrogen, name: Hydrogen, domain: science, year: 2022, level: good, maybe: [chemeng, sustainability], posts: [Post81, Post95] }
-  - { id: materials, name: Materials science, domain: science, year: 2024, level: ok, check: true, maybe: [chemeng, hydrogen], posts: [Post126, Post133] }
+  - { id: materials, name: Materials science, domain: science, year: 2024, level: ok, maybe: [chemeng, hydrogen], posts: [Post126, Post133] }
 
   # Creative
   - { id: piano, name: Piano, domain: creative, year: 1997, level: good, posts: [Post49] }
@@ -108,7 +109,9 @@ skills:
   - { id: youtube, name: YouTube channel, domain: creative, year: 2012, type: milestone, from: [audio, video] }
   - { id: cooking, name: Cooking, domain: creative, year: 2013, level: good, maybe: [chemeng], posts: [Post70] }
   - { id: blogging, name: Blogging, domain: creative, year: 2020, level: good, posts: [post1, Post100] }
-  - { id: poetry, name: Poetry, domain: creative, year: 2024, level: ok, check: true, maybe: [blogging] }
+  - { id: wine, name: Wine, domain: creative, year: 2022, level: ok, maybe: [vinearth], posts: [Post97, Post107] }
+  - { id: wset, name: WSET Level 2, domain: creative, year: 2022, type: milestone, maybe: [wine] }
+  - { id: poetry, name: Poetry, domain: creative, year: 2024, level: ok, maybe: [blogging] }
 
   # Systems & society
   - { id: history, name: History, domain: systems, year: 2010, level: ok }
@@ -117,7 +120,7 @@ skills:
   - { id: complexity, name: Complexity theory, domain: systems, year: 2016, level: good, from: [sustainability], posts: [post7, Post102] }
   - { id: politics, name: Politics, domain: systems, year: 2016, level: ok, from: [complexity] }
   - { id: philosophy, name: Philosophy, domain: systems, year: 2016, level: ok, posts: [Post101] }
-  - { id: psychoanalysis, name: Psychoanalysis, note: Of myself and others., domain: systems, year: 2017, level: good, check: true }
+  - { id: psychoanalysis, name: Psychoanalysis, note: Of myself and others., domain: systems, year: 2017, level: good }
   - { id: geopolitics, name: Geopolitics, domain: systems, year: 2019, level: good, from: [politics], posts: [Post91] }
   - { id: econcomplex, name: Economic complexity, domain: systems, year: 2019, level: ok, from: [complexity], posts: [post7] }
   - { id: econdev, name: Economic development, domain: systems, year: 2019, level: good, maybe: [econcomplex], posts: [post64] }
@@ -137,7 +140,7 @@ skills:
   - { id: half, name: Half marathon, domain: body, year: 2012, type: milestone, from: [running] }
   - { id: gym, name: Gym, domain: body, year: 2012, level: ok, from: [miltraining] }
   - { id: full, name: Full marathon, domain: body, year: 2017, type: milestone, from: [half] }
-  - { id: surfing, name: Surfing, domain: body, year: 2024, level: interested, check: true, posts: [Post123] }
+  - { id: surfing, name: Surfing, domain: body, year: 2024, level: interested, posts: [Post123] }
 
   # Leadership & service
   - { id: miltraining, name: Military training, domain: lead, year: 2010, level: good, posts: [post26] }
@@ -153,10 +156,11 @@ skills:
   - { id: demand, name: Demand planning, domain: business, year: 2015, level: ok }
   - { id: strategy, name: Strategic planning, domain: business, year: 2018, level: good }
   - { id: forecasting, name: Forecasting, domain: business, year: 2019, level: ok, maybe: [demand] }
-  - { id: vinearth, name: Vinearth wine import, domain: business, year: 2020, type: milestone, posts: [Post55, Post97] }
+  - { id: vinearth, name: Vinearth wine import, domain: business, year: 2021, type: milestone, posts: [Post55, Post97] }
+  - { id: entrepreneurship, name: Entrepreneurship, domain: business, year: 2022, level: ok, maybe: [vinearth], posts: [Post55] }
   - { id: finance, name: Finance & investors, domain: business, year: 2020, level: ok, posts: [Post113, Post128] }
-  - { id: bizdev, name: Business development, domain: business, year: 2022, level: good, check: true, maybe: [vinearth, strategy], posts: [Post98, Post113] }
-  - { id: sales, name: Sales, domain: business, year: 2023, level: ok, check: true, maybe: [vinearth], posts: [Post113] }
+  - { id: bizdev, name: Business development, domain: business, year: 2022, level: good, maybe: [vinearth, strategy], posts: [Post98, Post113] }
+  - { id: sales, name: Sales, domain: business, year: 2023, level: ok, maybe: [vinearth], posts: [Post113] }
   - { id: marketing, name: Marketing, domain: business, year: 2022, level: ok, maybe: [vinearth], posts: [Post113] }
 
   # Languages
