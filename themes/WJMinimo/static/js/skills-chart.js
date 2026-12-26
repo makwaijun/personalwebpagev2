@@ -7,6 +7,7 @@
   var range = root.querySelector('.ls-range');
   var play = root.querySelector('.ls-play');
   var careerToggle = root.querySelector('.ls-career-toggle');
+  var stepToggle = root.querySelector('.ls-step-toggle');
 
   var byId = {}, domains = {}, links = [];
   data.domains.forEach(function (d) { domains[d.id] = d; });
@@ -29,7 +30,7 @@
   var years = data.skills.filter(function (s) { return !s.planned; }).map(function (s) { return s.year; })
     .concat(data.career.map(function (c) { return c.to || c.from; }));
   var now = Math.max.apply(null, years);
-  data.directions.concat(data.turningPoints).forEach(function (d) { d.serves = d.skills.map(function (id) { return byId[id]; }).filter(Boolean); });
+  data.directions.concat(data.stepChanges).forEach(function (d) { d.serves = d.skills.map(function (id) { return byId[id]; }).filter(Boolean); });
   data.career.forEach(function (c) { c.end = c.to || now; });
   var first = Math.min.apply(null, years);
   var last = now;
@@ -63,8 +64,13 @@
 
   // Full, half and empty circles for the three levels.
   function drawMark(parent, x, y, kind, colour) {
-    if (kind === 'turning') {
-      svg('path', { d: 'M' + (x - 6) + ',' + (y - 5) + 'h12l-6,11z', 'class': 'ls-flag' }, parent);
+    if (kind === 'step') {
+      var star = '';
+      for (var i = 0; i < 10; i++) {
+        var size = i % 2 ? 3.4 : 8, turn = Math.PI * (i / 5 - 0.5);
+        star += (i ? 'L' : 'M') + (x + size * Math.cos(turn)).toFixed(1) + ',' + (y + size * Math.sin(turn)).toFixed(1);
+      }
+      svg('path', { d: star + 'z', 'class': 'ls-star' }, parent);
       return;
     }
     if (kind === 'milestone') {
@@ -89,40 +95,62 @@
     var ctx = document.createElement('canvas').getContext('2d');
     ctx.font = 'bold 12px ' + font;
 
+    // Space an item and its label take up, with the label on the right or left.
+    function extent(s, flip) {
+      var w = ctx.measureText(s.name).width + 14, end = s.x2 || s.x;
+      return flip ? [s.x - w, end + 8] : [s.x - 8, end + w];
+    }
+    function fits(row, box) {
+      return box[0] >= 0 && box[1] <= width && !(row || []).some(function (r) { return box[0] < r[1] && box[1] > r[0]; });
+    }
     // Give each item the first row where its label does not touch another.
-    function pack(items, top) {
-      var rows = [];
+    function pack(items, rows, top) {
       items.forEach(function (s) {
-        var w = ctx.measureText(s.name).width + 14;
-        var end = s.x2 || s.x;
-        s.flip = end + w > width;
-        var from = s.flip ? s.x - w : s.x - 8, to = s.flip ? end + 8 : end + w;
-        var row = 0;
-        while (rows[row] && rows[row].some(function (r) { return from < r[1] && to > r[0]; })) row++;
-        (rows[row] = rows[row] || []).push([from, to]);
+        s.flip = extent(s, false)[1] > width;
+        var box = extent(s, s.flip), row = 0;
+        while (rows[row] && !fits(rows[row], box)) row++;
+        (rows[row] = rows[row] || []).push(box);
         s.y = top + row * 20;
       });
-      return top + rows.length * 20;
     }
 
-    var gridTop = 24, y = gridTop + 4, turnTop = y;
-    if (data.turningPoints.length) {
-      data.turningPoints.forEach(function (t) { t.x = x(t.year); });
-      y = pack(data.turningPoints, y + 38) + 2;
-    }
-    var careerTop = y;
-    if (careerToggle.checked) {
-      data.career.forEach(function (c) {
-        c.x = x(c.from);
-        c.x2 = Math.max(c.x + 8, x(c.end));
+    var gridTop = 24, y = gridTop + 4;
+    var steps = stepToggle.checked ? data.stepChanges : [];
+    var career = careerToggle.checked ? data.career : [];
+    career.forEach(function (c) {
+      c.x = x(c.from);
+      c.x2 = Math.max(c.x + 8, x(c.end));
+    });
+    // A step change sits beside the heading of a field it opened up, or in that
+    // field's rows if there is no space. Latest first, as those have less room.
+    var headings = {}, inRows = [];
+    data.domains.forEach(function (d) { headings[d.id] = [[0, ctx.measureText(d.name).width * 13 / 12 + 24]]; });
+    steps.slice().reverse().forEach(function (t) {
+      t.x = x(t.year);
+      t.lane = null;
+      t.serves.some(function (s) {
+        return [false, true].some(function (flip) {
+          var box = extent(t, flip);
+          if (!fits(headings[s.domain], box)) return false;
+          headings[s.domain].push(box);
+          t.flip = flip;
+          t.lane = s.domain;
+          return true;
+        });
       });
-      y = pack(data.career, y + 38) + 2;
-    }
+      if (!t.lane) { t.domain = t.serves[0].domain; inRows.push(t); }
+    });
     var lanes = data.domains.map(function (d) {
-      var top = y;
-      var skills = data.skills.filter(function (s) { return s.domain === d.id; });
+      var top = y, rows = [];
+      function here(s) { return s.domain === d.id; }
+      var skills = data.skills.filter(here);
       skills.forEach(function (s) { s.x = x(s.year); });
-      y = pack(skills, top + 38) + 2;
+      pack(skills, rows, top + 38);
+      pack(inRows.filter(here), rows, top + 38);
+      // Education and jobs fill the gaps left in the field they belong to.
+      pack(career.filter(here), rows, top + 38);
+      steps.forEach(function (t) { if (t.lane === d.id) t.y = top + 14; });
+      y = top + 40 + rows.length * 20;
       return { domain: d, top: top };
     });
     var height = y + 22;
@@ -151,13 +179,9 @@
       svg('rect', { x: 0, y: lane.top + 9, width: 10, height: 10, rx: 2, fill: lane.domain.color }, chart);
       svg('text', { x: 16, y: lane.top + 18, 'class': 'ls-heading' }, chart).textContent = lane.domain.name;
     });
-    if (data.turningPoints.length) {
-      svg('line', { x1: 0, x2: width, y1: turnTop, y2: turnTop, 'class': 'ls-grid' }, chart);
-      svg('text', { x: 0, y: turnTop + 18, 'class': 'ls-heading' }, chart).textContent = 'Turning points';
-    }
     var map = svg('g', {}, chart);
-    var turnLines = data.turningPoints.map(function (t) {
-      return svg('line', { x1: t.x, x2: t.x, y1: t.y, y2: height - 20, 'class': 'ls-turn' }, map);
+    var stepLines = steps.map(function (t) {
+      return svg('line', { x1: t.x, x2: t.x, y1: gridTop, y2: height - 20, 'class': 'ls-step-line' }, map);
     });
     var linkEls = links.map(function (l) {
       var a = l.source, b = l.target;
@@ -180,35 +204,30 @@
       return g;
     });
 
-    var turnEls = data.turningPoints.map(function (t) {
-      var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': 'Turning point: ' + t.name + ', ' + t.year }, map);
+    var stepEls = steps.map(function (t) {
+      var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': 'Step change: ' + t.name + ', ' + t.year }, map);
       var w = ctx.measureText(t.name).width + 12;
       svg('rect', { x: t.flip ? t.x - w : t.x - 9, y: t.y - 10, width: w + 9, height: 20, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
-      drawMark(g, t.x, t.y, 'turning');
+      drawMark(g, t.x, t.y, 'step');
       svg('text', { x: t.flip ? t.x - 10 : t.x + 10, y: t.y + 4, 'text-anchor': t.flip ? 'end' : 'start' }, g).textContent = t.name;
       interactive(g, t);
       return g;
     });
 
-    var careerEls = [];
-    if (careerToggle.checked) {
-      svg('line', { x1: 0, x2: width, y1: careerTop, y2: careerTop, 'class': 'ls-grid' }, chart);
-      svg('text', { x: 0, y: careerTop + 18, 'class': 'ls-heading' }, chart).textContent = 'Education & jobs';
-      careerEls = data.career.map(function (c) {
-        var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': c.name + ', ' + period(c) }, map);
-        var w = ctx.measureText(c.name).width + 12;
-        svg('rect', { x: c.flip ? c.x - w : c.x - 4, y: c.y - 10, width: c.x2 - c.x + w + 4, height: 20, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
-        svg('rect', {
-          x: c.x, y: c.y - 4, width: c.x2 - c.x, height: 8, rx: 4,
-          'class': 'ls-span' + (c.kind === 'study' ? ' is-study' : '')
-        }, g);
-        svg('text', { x: c.flip ? c.x - 6 : c.x2 + 6, y: c.y + 4, 'text-anchor': c.flip ? 'end' : 'start' }, g).textContent = c.name;
-        interactive(g, c);
-        return g;
-      });
-    }
+    var careerEls = career.map(function (c) {
+      var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': c.name + ', ' + period(c) }, map);
+      var w = ctx.measureText(c.name).width + 12;
+      svg('rect', { x: c.flip ? c.x - w : c.x - 4, y: c.y - 10, width: c.x2 - c.x + w + 4, height: 20, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
+      svg('rect', {
+        x: c.x, y: c.y - 4, width: c.x2 - c.x, height: 8, rx: 4,
+        'class': 'ls-span' + (c.kind === 'study' ? ' is-study' : '')
+      }, g);
+      svg('text', { x: c.flip ? c.x - 6 : c.x2 + 6, y: c.y + 4, 'text-anchor': c.flip ? 'end' : 'start' }, g).textContent = c.name;
+      interactive(g, c);
+      return g;
+    });
 
-    view = { map: map, nodes: nodeEls, links: linkEls, career: careerEls, turns: turnEls, turnLines: turnLines, bands: bands, x: x, top: careerTop, height: height };
+    view = { map: map, nodes: nodeEls, links: linkEls, career: careerEls, stepEls: stepEls, stepLines: stepLines, bands: bands, steps: steps, jobs: career, top: gridTop, height: height };
     showYear(shownYear);
     trace(picked);
   }
@@ -237,8 +256,8 @@
   function trace(item) {
     var skill = item && item.kind ? null : item;
     var direction = item && item.kind === 'direction' ? item : null;
-    var turning = item && item.kind === 'turning' ? item : null;
-    var career = item && item.kind && !direction && !turning ? item : null;
+    var stepChange = item && item.kind === 'step' ? item : null;
+    var career = item && item.kind && !direction && !stepChange ? item : null;
     var on = new Set(), back = new Set(), forward = new Set();
     if (skill) {
       back = reach(skill, 'sources');
@@ -250,17 +269,17 @@
       direction.serves.forEach(function (s) { on.add(s); reach(s, 'sources', back); });
       back.forEach(function (s) { on.add(s); });
     }
-    if (turning) {
+    if (stepChange) {
       // The skills it opened up, and everything they led to.
-      turning.serves.forEach(function (s) { on.add(s); reach(s, 'targets', forward); });
+      stepChange.serves.forEach(function (s) { on.add(s); reach(s, 'targets', forward); });
       forward.forEach(function (s) { on.add(s); });
     }
-    view.turns.forEach(function (el, i) {
-      var chosen = data.turningPoints[i] === turning;
+    view.stepEls.forEach(function (el, i) {
+      var chosen = view.steps[i] === stepChange;
       el.classList.toggle('is-on', chosen);
       el.classList.toggle('is-picked', chosen);
-      el.setAttribute('aria-pressed', data.turningPoints[i] === picked);
-      view.turnLines[i].classList.toggle('is-on', chosen);
+      el.setAttribute('aria-pressed', view.steps[i] === picked);
+      view.stepLines[i].classList.toggle('is-on', chosen);
     });
     directionEls.forEach(function (el, i) { el.setAttribute('aria-pressed', data.directions[i] === picked); });
     view.bands.textContent = '';
@@ -272,20 +291,20 @@
       }, view.bands);
     }
     view.career.forEach(function (el, i) {
-      var chosen = data.career[i] === career;
+      var chosen = view.jobs[i] === career;
       el.classList.toggle('is-on', chosen);
       el.classList.toggle('is-picked', chosen);
-      el.setAttribute('aria-pressed', data.career[i] === picked);
+      el.setAttribute('aria-pressed', view.jobs[i] === picked);
     });
     view.map.classList.toggle('is-tracing', !!item);
     view.nodes.forEach(function (el, i) {
       el.classList.toggle('is-on', on.has(data.skills[i]));
-      el.classList.toggle('is-picked', data.skills[i] === skill || !!(direction || turning) && (direction || turning).serves.indexOf(data.skills[i]) >= 0);
+      el.classList.toggle('is-picked', data.skills[i] === skill || !!(direction || stepChange) && (direction || stepChange).serves.indexOf(data.skills[i]) >= 0);
       el.setAttribute('aria-pressed', data.skills[i] === picked);
     });
     view.links.forEach(function (el, i) {
       var a = links[i].source, b = links[i].target;
-      el.classList.toggle('is-on', direction || turning ? on.has(a) && on.has(b) :
+      el.classList.toggle('is-on', direction || stepChange ? on.has(a) && on.has(b) :
         (back.has(a) && (back.has(b) || b === skill)) || (forward.has(b) && (forward.has(a) || a === skill)));
     });
   }
@@ -327,7 +346,7 @@
     if (skill.kind === 'direction') {
       list('Skills that serve it' + (skill.check ? ' (draft)' : '') + ':', skill.serves);
       if (skill.project) html('a', skill.project, html('p', 'Project: ', detail)).href = skill.projectUrl;
-    } else if (skill.kind === 'turning') {
+    } else if (skill.kind === 'step') {
       html('p', skill.why, detail);
       list('What it opened up' + (skill.draft ? ' (draft)' : '') + ':', skill.serves);
       return;
@@ -354,11 +373,11 @@
     range.value = year;
     root.querySelector('.ls-year').textContent = year;
     view.nodes.forEach(function (el, i) { el.classList.toggle('ls-later', data.skills[i].planned ? year < last : data.skills[i].year > year); });
-    data.turningPoints.forEach(function (t, i) {
-      view.turns[i].classList.toggle('ls-later', t.year > year);
-      view.turnLines[i].classList.toggle('ls-later', t.year > year);
+    view.steps.forEach(function (t, i) {
+      view.stepEls[i].classList.toggle('ls-later', t.year > year);
+      view.stepLines[i].classList.toggle('ls-later', t.year > year);
     });
-    view.career.forEach(function (el, i) { el.classList.toggle('ls-later', data.career[i].from > year); });
+    view.career.forEach(function (el, i) { el.classList.toggle('ls-later', view.jobs[i].from > year); });
     view.links.forEach(function (el, i) { el.classList.toggle('ls-later', links[i].target.year > year); });
   }
 
@@ -406,7 +425,7 @@
   legendItem('ok', levels.ok);
   legendItem('interested', levels.interested);
   legendItem('milestone', 'Milestone');
-  if (data.turningPoints.length) legendItem('turning', 'Turning point');
+  if (data.stepChanges.length) legendItem('step', 'Step change');
   if (has(function (s) { return s.planned; })) legendItem('planned', 'Planned');
   var drafts = [];
   if (data.levelsDraft) drafts.push('Ratings are drafts.');
@@ -414,10 +433,12 @@
   if (drafts.length) html('li', drafts.join(' '), legend, 'ls-draft');
   legend.hidden = false;
 
-  careerToggle.addEventListener('change', function () {
-    picked = null;
-    draw();
-    pick(null);
+  [careerToggle, stepToggle].forEach(function (toggle) {
+    toggle.addEventListener('change', function () {
+      picked = null;
+      draw();
+      pick(null);
+    });
   });
 
   root.querySelector('.ls-controls').hidden = false;

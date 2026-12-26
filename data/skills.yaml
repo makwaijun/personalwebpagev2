@@ -4,10 +4,12 @@
 # directions: what it is all for, shown as buttons above the chart.
 #          skills lists what serves it; project is a card on /projects/.
 #          check: true marks the skills list as a draft.
-# turning_points: moments that changed direction, drawn as a line down the chart.
+# step_changes: moments that changed direction, drawn as a star on a line down the chart
+#          when "Step changes" is on.
 #          why is one short sentence; skills are the ones it opened up;
 #          skills_draft: true marks that list as a draft.
-# career:  education and jobs, shown when "Show education & jobs" is on.
+# career:  education and jobs, shown when "Education & jobs" is on.
+#          domain is the lane it is drawn in.
 #          kind is "study" or "work"; leave out "to" if it is still going.
 # skills:
 #   id, name   id is used to link skills together
@@ -52,7 +54,7 @@ directions:
     posts: [Post32, Post110]
     check: true
 
-turning_points:
+step_changes:
   - name: Masters at Cambridge
     year: 2016
     why: It greatly expanded my interest in systems thinking.
@@ -73,21 +75,21 @@ turning_points:
     skills_draft: true
 
 career:
-  - { name: National service, kind: work, from: 2010, to: 2012 }
-  - { name: Engineering degree, note: "Chemical engineering, UCL.", kind: study, from: 2012, to: 2015 }
-  - { name: Siemens internship, kind: work, from: 2013, to: 2013 }
-  - { name: "P&G internship", kind: work, from: 2015, to: 2015 }
-  - { name: "Sustainability masters, Cambridge", kind: study, from: 2015, to: 2016 }
-  - { name: Siemens graduate programme, kind: work, from: 2017, to: 2017 }
-  - { name: "EDB, Singapore Government", kind: work, from: 2017, to: 2020 }
-  - { name: Hydroleap, note: Head of Strategy and Finance at a water technology startup., kind: work, from: 2020, to: 2022 }
-  - { name: Sydrogen, note: Clean fuel startup., kind: work, from: 2022, to: 2025 }
-  - { name: Chief of Staff, note: At Sydrogen., kind: work, from: 2022, to: 2022 }
-  - { name: Strategic Marketing Manager, note: At Sydrogen., kind: work, from: 2022, to: 2023 }
-  - { name: Head of BD, note: Head of business development at Sydrogen., kind: work, from: 2024, to: 2024 }
-  - { name: Deputy GM, note: Deputy General Manager at Sydrogen., kind: work, from: 2025, to: 2025 }
-  - { name: Materials science studies, note: "Part-time masters, NUS.", kind: study, from: 2024 }
-  - { name: "General Manager, China", kind: work, from: 2026 }
+  - { name: National service, domain: lead, kind: work, from: 2010, to: 2012 }
+  - { name: Engineering degree, note: "Chemical engineering, UCL.", domain: science, kind: study, from: 2012, to: 2015 }
+  - { name: Siemens internship, domain: science, kind: work, from: 2013, to: 2013 }
+  - { name: "P&G internship", domain: business, kind: work, from: 2015, to: 2015 }
+  - { name: "Sustainability masters, Cambridge", domain: systems, kind: study, from: 2015, to: 2016 }
+  - { name: Siemens graduate programme, domain: science, kind: work, from: 2017, to: 2017 }
+  - { name: "EDB, Singapore Government", domain: systems, kind: work, from: 2017, to: 2020 }
+  - { name: Hydroleap, note: Head of Strategy and Finance at a water technology startup., domain: business, kind: work, from: 2020, to: 2022 }
+  - { name: Sydrogen, note: Clean fuel startup., domain: science, kind: work, from: 2022, to: 2025 }
+  - { name: Chief of Staff, note: At Sydrogen., domain: lead, kind: work, from: 2022, to: 2022 }
+  - { name: Strategic Marketing Manager, note: At Sydrogen., domain: business, kind: work, from: 2022, to: 2023 }
+  - { name: Head of BD, note: Head of business development at Sydrogen., domain: business, kind: work, from: 2024, to: 2024 }
+  - { name: Deputy GM, note: Deputy General Manager at Sydrogen., domain: lead, kind: work, from: 2025, to: 2025 }
+  - { name: Materials science studies, note: "Part-time masters, NUS.", domain: science, kind: study, from: 2024 }
+  - { name: "General Manager, China", domain: lead, kind: work, from: 2026 }
 
 skills:
   # Science & engineering

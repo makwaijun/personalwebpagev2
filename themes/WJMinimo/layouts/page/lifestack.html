@@ -13,9 +13,9 @@
   {{- end -}}
   {{- $directions = $directions | append (dict "kind" "direction" "name" .name "skills" .skills "project" .project "projectUrl" ("projects/" | relURL) "check" (.check | default false) "posts" $posts) -}}
 {{- end -}}
-{{- $turning := slice -}}
-{{- range site.Data.skills.turning_points -}}
-  {{- $turning = $turning | append (dict "kind" "turning" "name" .name "year" .year "why" .why "skills" .skills "draft" (.skills_draft | default false) "check" (.check | default false)) -}}
+{{- $steps := slice -}}
+{{- range site.Data.skills.step_changes -}}
+  {{- $steps = $steps | append (dict "kind" "step" "name" .name "year" .year "why" .why "skills" .skills "draft" (.skills_draft | default false) "check" (.check | default false)) -}}
 {{- end -}}
 {{- range site.Data.skills.skills -}}
   {{- $posts := slice -}}
@@ -38,7 +38,8 @@
     <div class="ls-controls" hidden>
       <button type="button" class="ls-play">Play</button>
       <label class="ls-years">Up to <output class="ls-year"></output> <input type="range" class="ls-range" step="1"></label>
-      <label><input type="checkbox" class="ls-career-toggle"> Show education &amp; jobs</label>
+      <label><input type="checkbox" class="ls-step-toggle" checked> Step changes</label>
+      <label><input type="checkbox" class="ls-career-toggle"> Education &amp; jobs</label>
     </div>
     <div class="ls-directions" hidden><span>Purpose:</span></div>
     <ul class="ls-legend" hidden></ul>
@@ -46,7 +47,7 @@
     <div class="ls-detail" aria-live="polite" hidden></div>
   </div>
 
-  <script type="application/json" id="lifestack-data">{{ dict "domains" site.Data.skills.domains "levelsDraft" (site.Data.skills.levels_draft | default false) "directions" $directions "turningPoints" $turning "career" site.Data.skills.career "skills" $skills | jsonify | safeJS }}</script>
+  <script type="application/json" id="lifestack-data">{{ dict "domains" site.Data.skills.domains "levelsDraft" (site.Data.skills.levels_draft | default false) "directions" $directions "stepChanges" $steps "career" site.Data.skills.career "skills" $skills | jsonify | safeJS }}</script>
   <script src="{{ "js/skills-chart.js" | relURL }}" defer></script>
 </section>
 {{ end }}
