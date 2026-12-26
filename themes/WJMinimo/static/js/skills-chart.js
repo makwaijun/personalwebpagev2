@@ -60,7 +60,7 @@
     return seen;
   }
 
-  var levels = { good: 'Good at', ok: 'OK at', interested: 'Interested in' };
+  var levels = { good: 'Good at', ok: 'OK at', interested: 'Undeveloped interest' };
 
   // Full, half and empty circles for the three levels.
   function drawMark(parent, x, y, kind, colour) {
