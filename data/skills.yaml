@@ -134,7 +134,7 @@ skills:
   - { id: web, name: Web development, note: "HTML, CSS and JavaScript.", domain: digital, year: 2020, level: ok, maybe: [r], posts: [post8] }
   - { id: hugo, name: This website, domain: digital, year: 2020, type: milestone, maybe: [web, blogging], posts: [post1, post7] }
   - { id: ai, name: AI assistants, domain: digital, year: 2024, level: ok, maybe: [hugo], posts: [Post116] }
-  - { id: secondbrain, name: Second brain, note: Notes in Obsidian., domain: digital, year: 2024, level: ok, maybe: [complexity, blogging], posts: [Post117, Post126] }
+  - { id: secondbrain, name: Second brain, note: Notes in Obsidian., domain: digital, year: 2020, check: true, level: ok, maybe: [complexity, blogging], posts: [Post117, Post126] }
 
   # Sport & outdoors
   - { id: floorball, name: Floorball, domain: body, year: 2010, level: ok }
@@ -159,7 +159,7 @@ skills:
   - { id: strategy, name: Strategic planning, domain: business, year: 2018, level: good }
   - { id: forecasting, name: Forecasting, domain: business, year: 2019, level: ok, maybe: [demand] }
   - { id: vinearth, name: Vinearth wine import, domain: business, year: 2021, type: milestone, posts: [Post55, Post97] }
-  - { id: entrepreneurship, name: Entrepreneurship, domain: business, year: 2022, level: ok, maybe: [vinearth], posts: [Post55] }
+  - { id: entrepreneurship, name: Entrepreneurship, domain: business, year: 2021, level: ok, from: [vinearth], posts: [Post55] }
   - { id: finance, name: Finance & investors, domain: business, year: 2020, level: ok, posts: [Post113, Post128] }
   - { id: bizdev, name: Business development, domain: business, year: 2022, level: good, maybe: [vinearth, strategy], posts: [Post98, Post113] }
   - { id: sales, name: Sales, domain: business, year: 2023, level: ok, maybe: [vinearth], posts: [Post113] }
