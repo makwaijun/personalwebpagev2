@@ -81,7 +81,9 @@ career:
   - { name: Siemens, kind: work, from: 2017, to: 2017 }
   - { name: "EDB, Singapore Government", kind: work, from: 2017, to: 2020, check: true }
   - { name: Hydroleap, kind: work, from: 2020, to: 2021, check: true }
-  - { name: Chief of Staff, note: At a clean fuel startup., kind: work, from: 2022, to: 2022 }
+  - { name: Sydrogen, note: Clean fuel startup., kind: work, from: 2021, to: 2025, check: true }
+  - { name: Chief of Staff, note: At Sydrogen., kind: work, from: 2022, to: 2022 }
+  - { name: Head of BD, note: Head of business development at Sydrogen., kind: work, from: 2025, to: 2025 }
   - { name: Materials science studies, kind: study, from: 2024, check: true }
   - { name: "General Manager, China", kind: work, from: 2026 }
 
