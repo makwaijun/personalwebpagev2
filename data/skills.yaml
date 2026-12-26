@@ -103,7 +103,7 @@ skills:
   - { id: strategy, name: Strategic planning, domain: business, year: 2019 }
   - { id: forecasting, name: Forecasting, domain: business, year: 2019, maybe: [demand] }
   - { id: vinearth, name: "Vinearth, wine import", domain: business, year: 2020, type: milestone, posts: [Post55, Post97] }
-  - { id: finance, name: Finance & investor relations, domain: business, year: 2022, check: true, posts: [Post113, Post128] }
+  - { id: finance, name: Finance & investor relations, domain: business, year: 2021, check: true, posts: [Post113, Post128] }
   - { id: bizdev, name: Business development, domain: business, year: 2023, check: true, maybe: [vinearth, strategy], posts: [Post98, Post113] }
   - { id: sales, name: Sales, domain: business, year: 2023, check: true, maybe: [vinearth], posts: [Post113] }
   - { id: marketing, name: Marketing, domain: business, year: 2023, check: true, maybe: [vinearth], posts: [Post113] }
