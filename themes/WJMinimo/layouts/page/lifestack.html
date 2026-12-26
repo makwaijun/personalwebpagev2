@@ -26,7 +26,7 @@
       {{- errorf "data/skills.yaml: no blog post named %q" . -}}
     {{- end -}}
   {{- end -}}
-  {{- $skills = $skills | append (dict "id" .id "name" .name "domain" .domain "year" .year "type" (.type | default "skill") "from" (.from | default slice) "maybe" (.maybe | default slice) "check" (.check | default false) "level" (.level | default "") "planned" (.planned | default false) "posts" $posts) -}}
+  {{- $skills = $skills | append (dict "id" .id "name" .name "domain" .domain "year" .year "type" (.type | default "skill") "from" (.from | default slice) "maybe" (.maybe | default slice) "check" (.check | default false) "level" (.level | default "") "note" (.note | default "") "planned" (.planned | default false) "posts" $posts) -}}
 {{- end -}}
 <link rel="stylesheet" href="{{ "css/skills-chart.css" | relURL }}">
 

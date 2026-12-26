@@ -59,7 +59,7 @@
     return seen;
   }
 
-  var levels = { good: 'Good at', ok: 'OK at', interested: 'Interested, not good at it yet' };
+  var levels = { good: 'Good at', ok: 'OK at', interested: 'Interested in' };
 
   // Full, half and empty circles for the three levels.
   function drawMark(parent, x, y, kind, colour) {
@@ -75,11 +75,6 @@
     var ring = svg('circle', { cx: x, cy: y, r: 5, fill: kind === 'good' ? colour : '#fff', stroke: colour, 'stroke-width': 2 }, parent);
     if (kind === 'planned') ring.setAttribute('stroke-dasharray', '2.2 1.7');
     if (kind === 'ok') svg('path', { d: 'M' + x + ',' + (y - 5) + 'a5,5 0 0 0 0,10z', fill: colour }, parent);
-  }
-
-  // A question mark after a name means its dates still need confirming.
-  function label(item) {
-    return item.name + (item.planned ? ' (' + item.year + ')' : '') + (item.check ? ' ?' : '');
   }
 
   function draw() {
@@ -98,7 +93,7 @@
     function pack(items, top) {
       var rows = [];
       items.forEach(function (s) {
-        var w = ctx.measureText(label(s)).width + 14;
+        var w = ctx.measureText(s.name).width + 14;
         var end = s.x2 || s.x;
         s.flip = end + w > width;
         var from = s.flip ? s.x - w : s.x - 8, to = s.flip ? end + 8 : end + w;
@@ -177,20 +172,20 @@
     });
     var nodeEls = data.skills.map(function (s) {
       var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': s.name + ', ' + s.year }, map);
-      var w = ctx.measureText(label(s)).width + 12;
+      var w = ctx.measureText(s.name).width + 12;
       svg('rect', { x: s.flip ? s.x - w : s.x - 9, y: s.y - 10, width: w + 9, height: 20, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
       drawMark(g, s.x, s.y, s.planned ? 'planned' : s.type === 'milestone' ? 'milestone' : s.level, domains[s.domain].color);
-      svg('text', { x: s.flip ? s.x - 10 : s.x + 10, y: s.y + 4, 'text-anchor': s.flip ? 'end' : 'start' }, g).textContent = label(s);
+      svg('text', { x: s.flip ? s.x - 10 : s.x + 10, y: s.y + 4, 'text-anchor': s.flip ? 'end' : 'start' }, g).textContent = s.name;
       interactive(g, s);
       return g;
     });
 
     var turnEls = data.turningPoints.map(function (t) {
       var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': 'Turning point: ' + t.name + ', ' + t.year }, map);
-      var w = ctx.measureText(label(t)).width + 12;
+      var w = ctx.measureText(t.name).width + 12;
       svg('rect', { x: t.flip ? t.x - w : t.x - 9, y: t.y - 10, width: w + 9, height: 20, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
       drawMark(g, t.x, t.y, 'turning');
-      svg('text', { x: t.flip ? t.x - 10 : t.x + 10, y: t.y + 4, 'text-anchor': t.flip ? 'end' : 'start' }, g).textContent = label(t);
+      svg('text', { x: t.flip ? t.x - 10 : t.x + 10, y: t.y + 4, 'text-anchor': t.flip ? 'end' : 'start' }, g).textContent = t.name;
       interactive(g, t);
       return g;
     });
@@ -201,13 +196,13 @@
       svg('text', { x: 0, y: careerTop + 18, 'class': 'ls-heading' }, chart).textContent = 'Education & jobs';
       careerEls = data.career.map(function (c) {
         var g = svg('g', { 'class': 'ls-node', role: 'button', tabindex: 0, 'aria-label': c.name + ', ' + period(c) }, map);
-        var w = ctx.measureText(label(c)).width + 12;
+        var w = ctx.measureText(c.name).width + 12;
         svg('rect', { x: c.flip ? c.x - w : c.x - 4, y: c.y - 10, width: c.x2 - c.x + w + 4, height: 20, rx: 3, fill: 'transparent', 'class': 'ls-hit' }, g);
         svg('rect', {
           x: c.x, y: c.y - 4, width: c.x2 - c.x, height: 8, rx: 4,
           'class': 'ls-span' + (c.kind === 'study' ? ' is-study' : '')
         }, g);
-        svg('text', { x: c.flip ? c.x - 6 : c.x2 + 6, y: c.y + 4, 'text-anchor': c.flip ? 'end' : 'start' }, g).textContent = label(c);
+        svg('text', { x: c.flip ? c.x - 6 : c.x2 + 6, y: c.y + 4, 'text-anchor': c.flip ? 'end' : 'start' }, g).textContent = c.name;
         interactive(g, c);
         return g;
       });
@@ -328,6 +323,7 @@
     var title = html('p', '', detail);
     html('strong', skill.name, title);
     if (skill.kind !== 'direction') title.appendChild(document.createTextNode(', ' + (skill.from && skill.kind ? period(skill) : skill.planned ? 'planned from ' + skill.year : skill.year) + (skill.check ? ' (dates to be confirmed)' : '')));
+    if (skill.note) html('p', skill.note, detail);
     if (skill.kind === 'direction') {
       list('Skills that serve it' + (skill.check ? ' (draft)' : '') + ':', skill.serves);
       if (skill.project) html('a', skill.project, html('p', 'Project: ', detail)).href = skill.projectUrl;
@@ -414,7 +410,6 @@
   if (has(function (s) { return s.planned; })) legendItem('planned', 'Planned');
   var drafts = [];
   if (data.levelsDraft) drafts.push('Ratings are drafts.');
-  if (has(function (s) { return s.check; }) || data.career.some(function (c) { return c.check; })) drafts.push('A ? means the date is a guess.');
   if (links.some(function (l) { return l.draft; })) drafts.push('Dashed lines are draft links.');
   if (drafts.length) html('li', drafts.join(' '), legend, 'ls-draft');
   legend.hidden = false;
