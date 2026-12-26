@@ -157,4 +157,4 @@ skills:
   # Languages
   - { id: japanese, name: "Japanese, towards JLPT N5", domain: languages, year: 2015, level: interested }
   - { id: chinese, name: Chinese, domain: languages, year: 2026, level: ok }
-  - { id: korean, name: Korean, domain: languages, year: 2027, level: interested, planned: true }
+  - { id: korean, name: "Korean, aiming for TOPIK 2", domain: languages, year: 2027, level: interested, planned: true }

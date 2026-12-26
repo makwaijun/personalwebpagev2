@@ -79,7 +79,7 @@
 
   // A question mark after a name means its dates still need confirming.
   function label(item) {
-    return item.name + (item.planned ? ' (from ' + item.year + ')' : '') + (item.check ? ' ?' : '');
+    return item.name + (item.planned ? ' (' + item.year + ')' : '') + (item.check ? ' ?' : '');
   }
 
   function draw() {
