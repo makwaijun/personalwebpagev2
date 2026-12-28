@@ -4,7 +4,6 @@ type: "page"
 layout: "custom-about"
 based_in: "Singapore"
 focus_now: "Material science and product ideas, writing, leadership and management"
-cv_file: "/files/WaiJunMak-CV.pdf"
 media_now: "TBC"
 timeline:
   - period: "2025 – Present"
