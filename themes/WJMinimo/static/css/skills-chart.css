@@ -1,0 +1,99 @@
+.lifestack { color: var(--wj-text); }
+.lifestack h1 { margin-bottom: 12px; color: var(--wj-navy); text-align: center; text-wrap: balance; }
+.lifestack .ls-intro { max-width: 640px; margin: 0 auto 24px; text-align: center; text-wrap: balance; }
+
+#lifestack {
+  position: relative;
+  padding: 20px;
+  background: var(--wj-white);
+  border: 1px solid var(--wj-border);
+  border-radius: 8px;
+}
+
+.ls-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-bottom: 12px; }
+.ls-controls[hidden], .ls-detail[hidden] { display: none; }
+.ls-controls label { display: flex; align-items: center; gap: 8px; margin: 0; white-space: nowrap; }
+.ls-controls .ls-years { flex: 1 1 200px; max-width: 420px; }
+.ls-controls output { min-width: 2.6em; padding: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ls-controls .ls-range { flex: 1; min-width: 0; }
+.ls-controls input { accent-color: var(--wj-accent); }
+.ls-play {
+  min-width: 72px;
+  padding: 6px 14px;
+  color: #fff;
+  background: var(--wj-accent);
+  border: 0;
+  border-radius: 4px;
+}
+.ls-play:hover { background: var(--wj-navy); }
+
+.ls-directions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.ls-directions[hidden] { display: none; }
+.ls-directions button {
+  padding: 4px 12px;
+  font-size: 14px;
+  color: var(--wj-navy);
+  background: var(--wj-accent-light);
+  border: 1px solid var(--wj-accent);
+  border-radius: 16px;
+}
+.ls-directions button:hover, .ls-directions button[aria-pressed="true"] { color: #fff; background: var(--wj-accent); }
+
+.ls-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 13px; }
+.ls-legend[hidden] { display: none; }
+.ls-legend li { display: flex; align-items: center; gap: 6px; }
+.ls-legend .ls-draft { color: var(--wj-text-muted); }
+
+.ls-plot { position: relative; }
+.ls-plot svg { display: block; width: 100%; overflow: visible; }
+.ls-plot text { font-family: inherit; font-size: 12px; fill: var(--wj-text); }
+.ls-plot .ls-axis { position: sticky; top: 0; z-index: 2; background: var(--wj-white); box-shadow: 0 1px 0 var(--wj-border); }
+.ls-back { fill: var(--wj-white); }
+.ls-plot .ls-muted { fill: var(--wj-text-muted); }
+.ls-plot .ls-heading { font-size: 13px; font-weight: 700; fill: var(--wj-navy); }
+.ls-grid { stroke: var(--wj-border); }
+.ls-band { fill: var(--wj-accent-light); }
+.ls-next { fill: #f3f5f8; }
+.ls-step-line { stroke: var(--wj-navy); stroke-width: 1.5; opacity: .35; }
+.ls-step-line.is-on { stroke-width: 2; opacity: 1; }
+.ls-star { fill: var(--wj-navy); stroke: #fff; stroke-width: 1.5; paint-order: stroke; }
+.ls-span { fill: var(--wj-navy); }
+.ls-span.is-study { fill: var(--wj-accent); }
+
+.ls-link { fill: none; stroke: #8493a3; stroke-width: 1.25; opacity: .45; }
+.ls-link.is-draft { stroke-dasharray: 4 4; }
+.ls-node { cursor: pointer; outline: none; }
+.ls-node text { paint-order: stroke; stroke: var(--wj-white); stroke-width: 4px; stroke-linejoin: round; }
+.ls-node:hover text, .ls-node.is-picked text { font-weight: 700; }
+.ls-node:focus-visible .ls-hit { stroke: var(--wj-accent); stroke-width: 2; }
+.ls-later { display: none; }
+.is-tracing .ls-node { opacity: .2; }
+.is-tracing .ls-step-line:not(.is-on) { opacity: .12; }
+.is-tracing .ls-link { opacity: .06; }
+.is-tracing .ls-node.is-on { opacity: 1; }
+.is-tracing .ls-link.is-on { opacity: 1; stroke: var(--wj-navy); stroke-width: 2; }
+
+.ls-detail {
+  margin: 12px -20px -20px;
+  padding: 14px 20px;
+  font-size: 14px;
+  background: var(--wj-white);
+  border-top: 1px solid var(--wj-border);
+  border-radius: 0 0 8px 8px;
+}
+.ls-detail.is-open { position: sticky; bottom: 0; z-index: 3; max-height: 45vh; overflow-y: auto; }
+.ls-detail p { margin: 0 0 4px; }
+.ls-detail a { color: var(--wj-accent); text-decoration: underline; }
+.ls-detail button { padding: 0; color: var(--wj-accent); background: none; border: 0; text-decoration: underline; }
+.ls-detail .ls-clear { float: right; margin-left: 12px; }
+.ls-note { color: var(--wj-text-muted); font-size: 13px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ls-node, .ls-link, .ls-step-line { transition: opacity .15s; }
+}
+
+@media (max-width: 600px) {
+  .lifestack h1 { font-size: 30px; }
+  #lifestack { padding: 14px 10px; }
+  .ls-detail { margin: 12px -10px -14px; padding: 12px; }
+}
