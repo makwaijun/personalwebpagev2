@@ -10,76 +10,17 @@
     {{ end }}
   </div>
 
-  {{ with .Params.description }}
-    <p class="text-muted mb-4">{{ . }}</p>
-  {{ end }}
-
-  <!-- Optional featured post -->
-  {{ $featured := first 1 (where .Pages "Params.featured" true) }}
-  {{ with $featured }}
-    {{ $p := index . 0 }}
-    <article class="card border-0 shadow-sm mb-4">
-      <div class="card-body">
-        <span class="badge badge-dark mb-2">Featured</span>
-        <h2 class="h3 mb-2">
-          <a class="text-body" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
-        </h2>
-        <p class="text-muted small mb-2">
-          {{ $p.Date.Format "Jan 2, 2006" }} · {{ $p.ReadingTime }} min read
-          {{ with $p.Params.tags }}
-            · {{ range $i, $t := . }}
-              {{ if $i }}, {{ end }}
-              <a class="text-muted" href="{{ (printf "/tags/%s/" $t | urlize) | relURL }}">#{{ $t }}</a>
-            {{ end }}
-          {{ end }}
-        </p>
-        <p class="mb-0">
-          {{ with $p.Params.description }}{{ . }}
-          {{ else }}{{ $p.Summary | plainify }}{{ end }}
-        </p>
-      </div>
-    </article>
-  {{ end }}
-
-  <!-- Paged list (only on section/list pages) -->
-  {{ if .IsNode }}
-    {{ $pages := where .Pages "Params.featured" "ne" true }}
-    {{ $p := .Paginate ($pages.ByDate.Reverse) ( or .Site.Params.blog_paginate 10 ) }}
-
-    {{ range $p.Pages }}
-      <article class="card border-0 shadow-sm mb-3">
-        <div class="card-body">
-          <h2 class="h4 mb-2">
-            <a class="text-body" href="{{ .RelPermalink }}">{{ .Title }}</a>
-          </h2>
-
-          <p class="text-muted small mb-2">
-            {{ .Date.Format "Jan 2, 2006" }} · {{ .ReadingTime }} min read
-            {{ with .Params.tags }}
-              · {{ range $i, $t := . }}
-                {{ if $i }}, {{ end }}
-                <a class="text-muted" href="{{ (printf "/tags/%s/" $t | urlize) | relURL }}">#{{ $t }}</a>
-              {{ end }}
-            {{ end }}
-            {{ if .Draft }} · <span class="badge badge-warning">Draft</span>{{ end }}
-          </p>
-
-          <p class="mb-0">
-            {{ with .Params.description }}{{ . }}
-            {{ else }}{{ .Summary | plainify }}
-            {{ end }}
-          </p>
-        </div>
-      </article>
-    {{ end }}
-
-    <!-- Pagination -->
-    <nav aria-label="Pagination" class="mt-4">
-      {{ template "_internal/pagination.html" . }}
-    </nav>
-  {{ else }}
-    <!-- Fallback for single pages (defensive) -->
-    {{ .Content }}
+  <!-- Every post, newest first, grouped by year -->
+  {{ range .Pages.GroupByDate "2006" }}
+    <h2 class="h4 mt-5 mb-3">{{ .Key }}</h2>
+    <ul class="post-list list-unstyled mb-0">
+      {{ range .Pages.ByDate.Reverse }}
+        <li>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+          <a class="text-body" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+      {{ end }}
+    </ul>
   {{ end }}
 
 </section>

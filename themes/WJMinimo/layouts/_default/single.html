@@ -46,15 +46,15 @@
   </article>
 </div>
 
-<!-- Prev/Next navigation (safe for nil) -->
-{{ if or .Prev .Next }}
+<!-- Prev/Next navigation (same section only; safe for nil) -->
+{{ if or .PrevInSection .NextInSection }}
   <div class="Nextread bg-light py-5 mt-5">
     <div class="container">
       <h4 class="text-center">Read next</h4>
       <div class="row">
 
         <div class="col-md-6 text-center">
-          {{ with .Prev }}
+          {{ with .PrevInSection }}
             <span class="d-block mb-1 text-muted">Previous Post</span>
             <a class="d-inline-block" href="{{ .RelPermalink }}" aria-label="Previous: {{ .Title }}">
               {{ .Title }}
@@ -63,7 +63,7 @@
         </div>
 
         <div class="col-md-6 text-center">
-          {{ with .Next }}
+          {{ with .NextInSection }}
             <span class="d-block mb-1 text-muted">Next Post</span>
             <a class="d-inline-block" href="{{ .RelPermalink }}" aria-label="Next: {{ .Title }}">
               {{ .Title }}
