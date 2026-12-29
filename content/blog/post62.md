@@ -9,7 +9,7 @@ tags: ["career"]
 
 As a massive, hugeee prerequsite to thinking about how we feel about work must be developing an understanding and appreciation of our own worldviews.  (instrospective mUcH?). It starts with aligning our definition of purpose with the actions we take (like work) must sense of life's ideology and what we deem to be more meaningful than others. Perhaps the thinking here may be thought-provoking - but never prescriptive.
 
-In this respect, I draw a lot of my definition of purpose from my prior thinking (as documented in my previous posts) around understanding [Sustainability](https://www.makwaijun.com/blog/post28/) and the [Economy](https://www.makwaijun.com/post35/). These will feature in the stream of conciousness that I am about to detail below. Indulgently, I shall describe these as various Tenets - the core mental model and fundamental beliefs when I look at the intersection of purpose and work. 
+In this respect, I draw a lot of my definition of purpose from my prior thinking (as documented in my previous posts) around understanding [Sustainability](https://www.makwaijun.com/blog/post28/) and the [Economy](https://www.makwaijun.com/blog/post35/). These will feature in the stream of conciousness that I am about to detail below. Indulgently, I shall describe these as various Tenets - the core mental model and fundamental beliefs when I look at the intersection of purpose and work. 
 
 ### Tenet 1: Mission Driven - WTWRNRN
 At the very core of it all, I follow a philosophy that is built around having my labour and time on earth contribute positively to society and the world at large. A higher calling, some call it. Service before self.  

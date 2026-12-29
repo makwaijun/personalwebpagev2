@@ -16,13 +16,13 @@ Financial:
 * An economy aflush with cash 
 
 Economic:
-* An economy that values the intangible and non-physical products more than physical ones (link post)
+* An economy that values the intangible and non-physical products more than physical ones (see [Economics 5 - The Shift to Intangibility](/blog/post42/))
 * A stripped out Millenial workforce facing high debt/expenses
 * Weakened traditional wealth-growing prospects
 
 Social
 * Distrust in institutions, and Us vs Them social narratives
-* Virality and platforms to build communities quickly, anonymously to develop minority identities. (link post)
+* Virality and platforms to build communities quickly, anonymously to develop minority identities (see [On Politics, Hype and Decision-making](/blog/post10/)).
 
 On top of this, I believe there has been a fundamental decline in well-paid meaningful (i.e. non Bullshit) jobs. Is it emotionally or physically "worth it" to participate in the economy?
 

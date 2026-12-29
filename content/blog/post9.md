@@ -55,7 +55,7 @@ With the absence of a tangible product, it is far too easy for many of these bus
 
 To illustrate: The "product" is funded by hyped-up venture capitalists, advertised by snake-oil sales people, and surreptitiously sold to anxious customers who frankly should invest or spend their money on more meaningful things. 
 
-More broadly, these activities are neither economically nor societally enriching. They are geared towards *taking* without *creating* anything actually valuable. Aside from this being a purely **extractive** activity without really adding anything substantive in terms of creation, I shall also talk about the evils of marketing and advertising in another post at some point [reminder: link mkt/ adv post here]
+More broadly, these activities are neither economically nor societally enriching. They are geared towards *taking* without *creating* anything actually valuable. Aside from this being a purely **extractive** activity without really adding anything substantive in terms of creation, I shall also talk about the evils of marketing and advertising in another post: [Sustainability Part 4 - How the Advertising Industry has DOOMED the planet](/blog/post31/).
 
 #### The Societal Spillover
 

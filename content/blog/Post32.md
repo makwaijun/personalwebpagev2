@@ -40,7 +40,7 @@ Third, to attempt to be a part of the **sustainable community**. Though that sai
 - A condemnation of anything designed for disposal. Fast fashion and designed redundancy in products are not great. More broadly, "fast" anything is bad.
 - Investment into the Reduce and Reuse, rather than the Recycle. If anything, Recycling is wishful thinking  - and frankly, an excuse - to maintain already unsustainable consumption rates. Yet a huge amount of investment and interest has gone into recycling.  
 
-Underpinning this - the planetary sustainability requires collective action. Before this, social and economic inequality must be solved. I am skeptical that the "rich" alone can solve the issues of the entire planet. I will discuss my take on structural inequality in a future post. [Note to self - link here]
+Underpinning this - the planetary sustainability requires collective action. Before this, social and economic inequality must be solved. I am skeptical that the "rich" alone can solve the issues of the entire planet. I will discuss my take on structural inequality in a future post (see [The Pillars of Inequality - Framing the types of inequalities, and why it persists](/blog/post52/)).
 
 ### Mitigation vs Adaptation
 
@@ -74,5 +74,5 @@ Before professing expertise in Sustainability one must understand the Economy;
 To understand the Economy, one must understand its challenges, including economic inequality;
 To understand inequality, one must understand Politics and human nature.
 
-Sustainability on all fronts, in my view, is only possible if we live in a productive (exchange of economic value), truly equitable [Link to inequality post here]  (economic equality) , cohesive (political) manner. I see these as the fundamental building blocks required in order for planetary/environmental sustainability to be achieved.
+Sustainability on all fronts, in my view, is only possible if we live in a productive (exchange of economic value), truly equitable (see [The Pillars of Inequality - Framing the types of inequalities, and why it persists](/blog/post52/)) (economic equality) , cohesive (political) manner. I see these as the fundamental building blocks required in order for planetary/environmental sustainability to be achieved.
 

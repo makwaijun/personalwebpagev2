@@ -24,7 +24,7 @@ Mankind has grappled with inequality for as long as it has existed.
 
 Inequality has been observed in nature. From my rather Darwinian perspective, it may well be a necessity in order for social creatures to survive in complex environments. As sentient beings, . This has been observed in Chimp communities and the existence matriach elephants, Queens bees and alpha wolves are all "unequal" social structures although they have far less layers of heirachy. To me, it points towards teh necessity of centralised command to resolve the inevitable disputes that may arise from free-thinking animals.
 
-Humans are certainly no different. There is much talk about how our modern societies are not truly free - I've read narratives that speak of an economic dependence on the rat race (link here), a conformity to social norms, and the actions of governments - democratic ones included - that impede on our freedom.
+Humans are certainly no different. There is much talk about how our modern societies are not truly free - I've read narratives that speak of an economic dependence on the rat race (see [Career 1 - On a Purposeful Career and Meaningful work](/blog/post61/)), a conformity to social norms, and the actions of governments - democratic ones included - that impede on our freedom.
 
 As with many things I've written about, inequality has persisted - though in different forms - since the dawn of civilsation. Religion and faith; Lords and serfs; Masters and slaves; the state and corvees have existed for most of mankind's existence. As a root cause, inequality has also been the spark to many volatile revolutions, rebellions and dissent that have destroyed just as many civilisations as it has created them.
 

@@ -37,6 +37,6 @@ So the the spectrum follows:
 
 Naturally, I must state my own biases by being progressive left leaning, but I have since also gravitated towards aspects of Conservatism, as long as they remain within the realm of balance and trade-offs.
 
-In an environment where the world is increasingly fragmented across political divides, I wonder how governments will continue to be able to pander to their many varied sects. Yet as a voter, we ultimately make binary decisions, choices and things we identify with. (Link to other post here) for better or for worse.
+In an environment where the world is increasingly fragmented across political divides, I wonder how governments will continue to be able to pander to their many varied sects. Yet as a voter, we ultimately make binary decisions, choices and things we identify with (see [Decision Making 1 - On Truth, Fact and Binarity of Action](/blog/post85/)), for better or for worse.
 
 I'd be VERY interested to know if there is quantitative evidence backing up an intutive view of moderates vs levels of intuition.  Such a database would be intersting. It could be the kinda stuff I could write a thesis on political theory on - but alas, a blog post will have to suffice.

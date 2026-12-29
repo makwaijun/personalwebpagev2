@@ -17,7 +17,7 @@ It has been a huge half a year since my last post however. And I could prattle o
 
 But if a part of my brain has been adejusting towards the inevitable proliferation of AI tools in all facet of life, indeed, a part of my brain should equally be attentive to its independence of thought. 
 
-As i had remarked before (LINK TO AI), the step-change to me, is for the first time, a body of knowledge exists that drastically accelerates access and capacity to knowledge in way that can connect the dots quickly. Such a resource takes "standing on the shoulders of giants" to another level: it is no longer a physicist standing on newton's shoulders. It is an entity that can have the breadth, depth and the polymathism of all the greats, of all of humanity's collective knowledge.
+As i had remarked before (see [Artificial Intelligence 1: That Oh, AI's-gonna -takeover-the-world post](/blog/post105/)), the step-change to me, is for the first time, a body of knowledge exists that drastically accelerates access and capacity to knowledge in way that can connect the dots quickly. Such a resource takes "standing on the shoulders of giants" to another level: it is no longer a physicist standing on newton's shoulders. It is an entity that can have the breadth, depth and the polymathism of all the greats, of all of humanity's collective knowledge.
 
 ### Embracing the Grand Second Brain?
 I embrace it however, as i actively need, and would like to solicit a powerful partner in life to keep track of the inumerable things in my mind. Things that i wish i could remember, delve in deeper, investigate further, within a finite life.

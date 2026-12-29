@@ -1,5 +1,5 @@
 ---
-title: "141 On Leadership 3 - A Quarter as  new GM"
+title: "141: On Leadership 3 - A Quarter as new GM"
 date: 2026-04-05T13:00:00+08:00
 draft: false
 tags: ["career"]
@@ -20,7 +20,7 @@ First, an overarching mantra firming up into:
 Do right by customers, do right by company, do right by employees. 
 This echoes, another mantra on a peresonal / life level: Doing right by the self, Doing right by the world, doing right by others. 
 
-The nuance here is the balance, and the inherent complexity of trinities. It is not longer an A or B trade-off (link to trade off here), but the starting point of a complex web of decisions.
+The nuance here is the balance, and the inherent complexity of trinities. It is not longer an A or B trade-off (see [Decision-making 3: Trade-Off Mentality](/blog/post88/)), but the starting point of a complex web of decisions.
 
 ###  The Four Ps
 Second, and update or even a concretisation of the three P's. and then more
