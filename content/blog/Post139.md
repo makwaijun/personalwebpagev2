@@ -1,5 +1,5 @@
 ---
-title: "139 Economics - Rent Economies"
+title: "139: Economics - Rent Economies"
 date: 2025-10-05T13:00:00+08:00
 draft: false
 tags: ["economics"]

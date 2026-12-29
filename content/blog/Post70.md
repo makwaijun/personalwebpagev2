@@ -70,7 +70,7 @@ Related to this, I ought to update the recipe list too.
 
 
 Some future hobbies to write about:
-Music,  run/gym, intellectual reads/research/watch. I just realised I had already written about cycling (link here)
+Music,  run/gym, intellectual reads/research/watch. I just realised I had already written about cycling (see [On Bikes and the Diminishing Returns of Innovation](/blog/post11/))
 
 
 

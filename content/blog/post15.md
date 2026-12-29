@@ -22,7 +22,7 @@ Shut up and *enjoy* it, quibbles Camus, surrounded by his harem of lady folk.
 
 *Don't think*, just be, murmurs calm Buddha, prostrated beneath a tree or something.
 
-It, like economics (**reminder to link here) are the issues of mankind that will never be comprehended or understood by a single being. Until one reaches immortality- I posit these questions as the unanswerables, rendered as such due to our limited time on earth. Whoever says they have definitively figured out the meaning of life and how the economy works must simply be lying or immortal. or both, if they want to be an asshole about it.
+It, like economics (see [A Preface on the Field of Economics](/blog/post34/)), are the issues of mankind that will never be comprehended or understood by a single being. Until one reaches immortality- I posit these questions as the unanswerables, rendered as such due to our limited time on earth. Whoever says they have definitively figured out the meaning of life and how the economy works must simply be lying or immortal. or both, if they want to be an asshole about it.
 
 I, with a relatively privileged and sanitised upbringing am reminded of the times I have truly felt alive. I am grateful for having seen things through my travels, experienced things afforded by the wealth of time and material resource - at a relatively young age over my student years. It was a point of pride, learning and humility at a time when one is still forging the shell that will encapsulate our souls. 
 

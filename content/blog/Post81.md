@@ -24,7 +24,7 @@ Energy is a core part of sustainability - aside from being the number one reason
 * Society and Politics
 * Environmental and Ecological sustainability
 
-Very nice. (insert borat pic)
+Very nice.
 
 I also recall a fun board game called "Power Grid", which was used as an ice breaker in my master's course. I remember "winning" the game - through a heavy investment into fossil fuels first (much to the horror of "green" people, to build up resources, before switching over to renewables (having had a sizeable economic advantage developed). 
 

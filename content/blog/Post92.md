@@ -42,7 +42,7 @@ And it is at that moment that we develop a core sense of self-belief. Blessing u
 
 The end result is us not only being a friend of our own , but being the master, the puppeteer, and ultimately the controller of self and destiny.
 
-Self mastery requires self awareness, self diagnosis, self direction, and I hope that one day, I will attain the self-assuredness, the peace to exist in an ever changing world. (link post to peace)
+Self mastery requires self awareness, self diagnosis, self direction, and I hope that one day, I will attain the self-assuredness, the peace to exist in an ever changing world (see [Life 1 - On Peace, Spirituality and Religion](/blog/post66/)).
 
 ### Dispositions towards Sense of self
 Inherent traits that enabled me to *find myself* (ugh so cringe saying "find myself").

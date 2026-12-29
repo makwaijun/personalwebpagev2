@@ -51,7 +51,7 @@ Hobbies around stuff like Brand obsession; celebrity idolatry, "exploring the be
 
 The blatant act of consumption...commensurate with its disrespect (in some cases) to its creators irks me to no end. 
 
-Indeed the decline of professionalism (to link post to intangible econ) might have opened the door to a wider pool of hobbies entering the mainstream, but I digress...
+Indeed the decline of professionalism (see [Economics 5 - The Shift to Intangibility](/blog/post42/)) might have opened the door to a wider pool of hobbies entering the mainstream, but I digress...
 
 Perhaps the notion of "expertise" here is about finding and judging, and getting others to agree with said judgement?  But these are neither that personal (for it depends on the subjectivities of others) nor terribly valuable in terms of something that can be mastered. 
 

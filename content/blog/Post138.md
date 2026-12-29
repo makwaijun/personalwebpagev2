@@ -1,5 +1,5 @@
 ---
-title: "138 On Command 2 - Achieving, Motivating"
+title: "138: On Command 2 - Achieving, Motivating"
 date: 2025-08-11T13:00:00+08:00
 draft: false
 tags: ["career"]
@@ -40,7 +40,7 @@ Yet, my conversations yield varied remarks: Some are acutely trading off with fa
 
 i had to reduce the things we do (be it work, or reservist) to just some time-bound experience: 
 
-How do experiences in suffering, stress, and effort correlate to feelings of dread, tolerance or even inspiration? How does personal Agency (LINK HERE), confound such patterns?
+How do experiences in suffering, stress, and effort correlate to feelings of dread, tolerance or even inspiration? How does personal Agency (see [On High Agency](/blog/post137/)), confound such patterns?
 
 How do these manifest in the told-to-do vs the self-motivated doers?
 

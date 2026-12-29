@@ -78,4 +78,4 @@ I reflect that an insatiable curiosity of mine (which I hope is hereditary) is a
 - It breeds a appreciation of both sides of the argument and a tolerance for ambiguity. Curiosity may lead to the path of a non-answer. There are many things in this world that are neither wrong nor right. These are critical thinking skills needed far more in this day and age. 
 - It breeds multidisciplinary interests which I feel is the general future of education, and contribution to society. 
 
-Again, I am by no means an expert, and the hypotheses above would be worth revisiting. Only time will tell. Similar and related reading on my post on career strategy [to link here later**], which has some of its points embedded in the thinking above. 
+Again, I am by no means an expert, and the hypotheses above would be worth revisiting. Only time will tell. Similar and related reading on my post on career strategy (see [Career 4: On Generalism and Specialism, and career principles](/blog/post98/)), which has some of its points embedded in the thinking above. 

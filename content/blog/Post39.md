@@ -46,6 +46,6 @@ They have since built their own Digital arm (Chapter 6).
 
 I reiterate that many of these developments arose out of a need to **differentiate.**
 
-**This corroborates the observation earlier on the additive nature of (link here) of each chapter, as they manifest in corporate organisational structures as well.**
+**This corroborates the observation earlier on the additive nature of each chapter (see [Economics 2 - Trends Across Chapters](/blog/post37/)), as they manifest in corporate organisational structures as well.**
 
 To be clear, this does not mean that businesses would pivot their core business significantly - it just means that they are continually using new chapters’ activities to find new channels of value and thereby stay competitive (and relevant).

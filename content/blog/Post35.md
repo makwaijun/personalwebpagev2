@@ -43,7 +43,7 @@ The characteristics of this activity are as follows:
 
 All points are in **relative** terms, meaning that multiple economic activities can co-exist - just that one is better than another. These points also capture a key concept underpinning this framework - **Differentiation**.
 
-< as a reminder to self: Points 5 and 6 breeds domestic inequality and international inequality, for the future post>
+Points 5 and 6 breed domestic inequality and international inequality (see [The Pillars of Inequality - Framing the types of inequalities, and why it persists](/blog/post52/)).
 
 ### There are Seven  Principle Economic Activities that have come to Define each Chapter
 

@@ -13,7 +13,7 @@ tags: ["thoughts"]
 
 ### The Background 
 
-One of my core beliefs that came out of my lessons in Systems Thinking (reminder to tag/link here) was that the world can never be depicted in *black* or *white*. 
+One of my core beliefs that came out of my lessons in Systems Thinking (see [Universal Frameworks 3: On Tattoos, and Thinking in cycles and systems](/blog/post102/)) was that the world can never be depicted in *black* or *white*. 
 
 At its heart, most things/issues/phenomena can never be explained linearly or directly (e.g. A causes B) and is instead part of a complex system, making it impossible to point toward a single point of causation. Accordingly, it is also impossible to blame any individual or event for the way things are in the world. This practice of looking deeper at the 2nd order or 3rd order causes and effects drives much of my desire and curiosity about the world. Hence, I describe myself as someone who lives, and aspires to thrive in the *gray*.
 
