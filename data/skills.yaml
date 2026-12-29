@@ -128,7 +128,7 @@ skills:
   - { id: web, name: Web development, note: "HTML, CSS and JavaScript.", domain: digital, year: 2020, level: ok, from: [r], posts: [post8] }
   - { id: hugo, name: This website, domain: digital, year: 2020, type: milestone, from: [web, blogging], posts: [post1, post7] }
   - { id: ai, name: AI assistants, domain: digital, year: 2024, level: ok, from: [hugo], posts: [Post116] }
-  - { id: secondbrain, name: Second brain, note: Notes in Obsidian., domain: digital, year: 2020, check: true, level: ok, from: [complexity, blogging], posts: [Post117, Post126] }
+  - { id: secondbrain, name: Second brain, note: Began alongside my first article. Notes in Obsidian., domain: digital, year: 2020, level: ok, from: [complexity, blogging], posts: [post1, Post117, Post126] }
 
   # Sport & outdoors
   - { id: floorball, name: Floorball, domain: body, year: 2010, level: ok }
